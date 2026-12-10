@@ -72,6 +72,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#cfe6f6;font-family:"N
 #info .list button:hover{background:rgba(255,255,255,.8)}
 #info .list button b{min-width:3em;color:#fff;background:var(--or);border-radius:6px;text-align:center;font-weight:900}
 #info .list button span{font-weight:500;color:var(--mute);font-size:.85em;margin-left:auto;text-align:right}
+#info .flow{display:flex;flex-wrap:wrap;align-items:center;gap:.35em .3em;margin:.2em 0 .7em}
+#info .flow span{font-weight:800;font-size:.9em;color:#0f1c3a;background:var(--c);border-radius:999px;padding:.3em .7em;white-space:nowrap}
+#info .flow i{font-style:normal;color:var(--mute);font-weight:900}
+#info ul.lg li{align-items:flex-start;font-size:.92em}
+#info ul.lg li i{flex:0 0 auto;width:.9em;height:.9em;border-radius:50%;margin-top:.35em}
 #info .note{margin-top:.8em;padding:.6em .8em;border-radius:8px;background:#fff6ea;color:#7a4a14;font-size:.9em;font-weight:600}
 #fcard{position:fixed;left:clamp(16px,2.4vw,48px);bottom:calc(clamp(12px,1.6vw,28px) + 56px);width:clamp(230px,17vw,330px);border-radius:16px;padding:clamp(12px,1vw,18px);font-size:clamp(13px,.88vw,16px);line-height:1.55;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s;pointer-events:none}
 #fcard.open{opacity:1;transform:none;pointer-events:auto}
@@ -377,7 +382,24 @@ walls(outline(EX0,42.6,EX1,52.1),E[5]+.4,1.1,()=>MAT.rail,FL[5].inner,{th:.08});
  tag(k,'연구개발 1실',52.4,16.9,'pub lab',()=>openRoom('RD1'),3.4);ROOMS.push({k,no:'RD1',kind:'pub',cx:52.4,cy:16.9});
  patch(k,outline(.4,7.5,17,16.6),'pub');part(k,outline(.4,7.5,17,16.6),3);tag(k,'연구개발 2실',8.7,12,'pub',null,2.6);
  patch(k,outline(.4,16.6,17,26.6),'ax');part(k,outline(.4,16.6,17,26.6),3);
- ROOMS.push({k,no:'AX',kind:'ax',cx:8.7,cy:21.6});tag(k,'해양항만 AX 실증센터(예정)',8.7,21.6,'ax',()=>openRoom('AX'),3.2);
+ ROOMS.push({k,no:'AX',kind:'ax',cx:8.7,cy:21.6});tag(k,'해양항만 AX 실증센터(예정)',8.7,21.6,'ax',()=>openRoom('AX'),4.2);
+ /* 전산실 GPU 랙 12개(두 줄 × 6, 가운데 냉복도) — 미래상 실증 기반과 같은 그림체 */
+ {const srv=cv(128,256,(x,w,h)=>{x.fillStyle='#1d2740';x.fillRect(0,0,w,h);for(let r=0;r<14;r++){x.fillStyle='#2c3a5e';x.fillRect(10,8+r*17.5,w-20,12);for(let q=0;q<6;q++){x.fillStyle=Math.random()<.6?'#5fe0f5':'#7fe08a';x.fillRect(18+q*12,11+r*17.5,6,6);}}});
+  const front=new THREE.MeshBasicMaterial({map:srv}),body=M('#1d2740'),cap=M('#2b3550'),bar=M('#f2c04b');
+  const RW=.9,RD=1.25,RH=2.4,yb=E[k]+.4;
+  for(const [py,face] of [[19.7,1],[23.5,-1]])for(let i=0;i<6;i++){const px=3.2+i*(RW+.12);const[x,z]=W(px,py);
+    const mats=[body,body,cap,body,face>0?front:body,face<0?front:body];
+    const r=mesh(new THREE.BoxGeometry(RW,RH,RD),mats,FL[k].inner);r.position.set(x,yb+RH/2,z);
+    const c=mesh(new THREE.BoxGeometry(RW+.04,.1,RD+.06),cap,FL[k].inner);c.position.set(x,yb+RH+.05,z);
+    const b=mesh(new THREE.BoxGeometry(RW*.32,.1,RD+.06),bar,FL[k].inner);b.position.set(x,yb+RH+.13,z);}
+  const glowM=new THREE.MeshBasicMaterial({color:'#53d6ff'});
+  for(const py of [20.9,21.6,22.3]){const g=rect(3.0,py-.07,9.6,py+.07,E[k]+.42,.03,glowM,FL[k].inner);g.castShadow=false;}
+  // 관제석: 책상·화면 2대·근무자
+  rect(11.6,18.2,15.6,19.2,E[k]+.4,.75,M('#ffffff'),FL[k].inner);
+  const scr=cv(256,160,(x,w,h)=>{x.fillStyle='#0f1c3a';x.fillRect(0,0,w,h);x.strokeStyle='#5fe0f5';x.lineWidth=5;x.beginPath();for(let i=0;i<=10;i++){const yy=110-Math.sin(i*.8)*35-i*4;i?x.lineTo(20+i*21,yy):x.moveTo(20,yy);}x.stroke();x.fillStyle='#7fe08a';for(let i=0;i<5;i++)x.fillRect(24+i*44,128,26,14);});
+  for(const px of [12.6,14.6]){const[x,z]=W(px,18.5);const s=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.95),new THREE.MeshBasicMaterial({map:scr}));s.position.set(x,E[k]+.4+1.45,z);FL[k].inner.add(s);const st=mesh(new THREE.BoxGeometry(.1,.5,.1),M('#9aa3b0'),FL[k].inner);st.position.set(x,E[k]+.4+.95,z-.05);}
+  {const[x,z]=W(13.6,19.9);person(FL[k].inner,x,E[k]+.4,z,'#ffffff',Math.PI,true);}
+  {const[x,z]=W(10.6,21.6);person(FL[k].inner,x,E[k]+.4,z,'#2f6fb8',-Math.PI/2,false);}}
  patch(k,outline(26.4,19.6,33.8,26.3),'pub');part(k,outline(26.4,19.6,33.8,26.3),3);tag(k,'연구개발 3실',30.1,23,'pub',null,2.6);
  patch(k,outline(.4,26.6,17,52),'dark');part(k,outline(.4,26.6,17,34.3),3);part(k,outline(.4,34.3,17,52),3);
  core(k,17.4,7.5,25.8,30);core(k,17.4,34,25.8,44.6);
@@ -430,7 +452,7 @@ function closeInfo(fly=true){info.classList.remove('open');closeDoors();if(fly&&
 function closeDoors(){DOORS.forEach(d=>d.openT=0);}
 function openDoors(no){const set=CO[no]?CO[no].room.split('·'):[no];DOORS.forEach(d=>d.openT=set.includes(d.room)?1:0);}
 function focusRoom(no){const r=ROOMS.find(r=>r.no===no);if(!r)return;if(cur!==r.k)setFloor(r.k);const[x,z]=W(r.cx,r.cy);const y=E[r.k];
-  const zm=r.no==='RD1'?1.9:r.no==='ST'?2.1:2.5;const sh=innerWidth>900?60/zm*.42:0;
+  const zm=r.no==='RD1'?1.9:r.no==='ST'?2.1:r.no==='AX'?2.2:2.5;const sh=innerWidth>900?60/zm*(r.no==='AX'?.2:.42):0;
   flyTo([x+sh*.707+40,y+112,z-sh*.707+40],[x+sh*.707,y+1,z-sh*.707],1.0,zm);openDoors(no);}
 function show(html){info.innerHTML=`<button class="x" type="button">닫기</button>`+html;info.querySelector('.x').onclick=()=>closeInfo();info.classList.add('open');info.scrollTop=0;}
 function coHTML(c,back){const rooms=c.room.split('·').map(r=>`<span class="rm${c.type==='스타트업'?' st':''}">${r}호</span>`).join('');
@@ -443,8 +465,14 @@ function coHTML(c,back){const rooms=c.room.split('·').map(r=>`<span class="rm${
    <div class="src">${SRC_CO} · 확인 경로: ${esc(c.src)}</div>`;}
 function openRoom(no){
   if(no==='AX'){focusRoom('AX');show(`<span class="rm ax">1층</span><h2>해양항만 AX 실증센터</h2><div class="fld">조성 예정 · 1층 전산실(연구개발 2실 옆)</div>
-    <h3>역할</h3><ul><li><b>①</b><span>기업 아이디어와 데이터스페이스 데이터 연결</span></li><li><b>②</b><span>의미 온톨로지 구축</span></li><li><b>③</b><span>GPU 연계 서비스 실증</span></li></ul>
-    <div class="src">근거: 해양수산부 「해양수산 AX 전략」(2026.10) 5-❷ 해양수산 AI 산업 성장 지원 · 위치: 설계 도면(2023.6) 1층 전산실</div>`);return;}
+    <h3>실증 흐름</h3><div class="flow"><span style="--c:#7fe08a">① 데이터 연결</span><i>→</i><span style="--c:#c9a7ff">② 온톨로지</span><i>→</i><span style="--c:#5fe0f5">③ GPU 학습·추론</span><i>→</i><span style="--c:#ffd36b">④ 서비스 실증</span></div>
+    <ul class="lg"><li><i style="background:#7fe08a"></i><span>서비스에 필요한 데이터만 커넥터로 연결 · 원본은 각 기관에</span></li>
+    <li><i style="background:#5fe0f5"></i><span>실증센터: 데이터 연결 → 온톨로지 → GPU → 서비스 실증</span></li>
+    <li><i style="background:#ffd36b"></i><span>사업화 · 실증 결과의 지식체계 환류</span></li>
+    <li><i style="background:#c9ced6"></i><span>기업: 아이디어·자사 데이터 반입 → 실증 → 결과 반출</span></li></ul>
+    <h3>전산실 배치</h3><p class="intro">GPU 랙 두 줄과 가운데 냉복도, 관제석</p>
+    <div class="note">랙 수는 계획 자료(2026.10) 기준 · 랙 안의 장비 구성과 사람은 연출</div>
+    <div class="src">근거: 해양수산부 「해양수산 AX 전략」(2026.10) 5-❶ AI 친화적 데이터 활용기반 · 5-❷ 해양수산 AI 산업 성장 지원 · 「해양수산분야 오션 데이터스페이스 사업기획」 사업설명회 자료(KMI, 2026.11) · 위치: 설계 도면(2023.6) 1층 전산실</div>`);return;}
   if(no==='RD1'){focusRoom('RD1');show(`<span class="rm">1층</span><h2>연구개발 1실</h2><div class="fld">2개 층 높이의 큰 연구개발 공간</div>
     <p class="intro">선박·수조 등 R&amp;D 과제 발생 시 활용 공간</p><div class="src">자료: 설계 도면(2023.6) 지상 1층 평면도 연구개발 1실</div>`);return;}
   if(no==='6F'){focusRoom('6F');show(`<span class="rm anc">6층</span><h2>앵커기업 입주 예정 공간</h2><div class="fld">입주 전</div>
