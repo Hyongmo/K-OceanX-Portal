@@ -2352,6 +2352,8 @@ def build(samples):
     for name in ("portal.css", "portal.js"):
         shutil.copyfile(ROOT / "site" / name, dist / name)
     shutil.copytree(ROOT / "site/logos", dist / "logos", dirs_exist_ok=True)
+    # K-OceanX 층별 안내(3D 건물 안내 한 파일)
+    shutil.copytree(ROOT / "site/floors", dist / "floors", dirs_exist_ok=True)
     updated_at = datetime.now(timezone.utc)
     payload = {"updated_at": updated_at.isoformat(), "sample": bool(samples),
                **({"kept_from_last": failed} if failed else {}),
