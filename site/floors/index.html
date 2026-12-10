@@ -382,18 +382,23 @@ walls(outline(EX0,42.6,EX1,52.1),E[5]+.4,1.1,()=>MAT.rail,FL[5].inner,{th:.08});
  tag(k,'연구개발 1실',52.4,16.9,'pub lab',()=>openRoom('RD1'),3.4);ROOMS.push({k,no:'RD1',kind:'pub',cx:52.4,cy:16.9});
  patch(k,outline(.4,7.5,17,16.6),'pub');part(k,outline(.4,7.5,17,16.6),3);tag(k,'연구개발 2실',8.7,12,'pub',null,2.6);
  patch(k,outline(.4,16.6,17,26.6),'ax');part(k,outline(.4,16.6,17,26.6),3);
- ROOMS.push({k,no:'AX',kind:'ax',cx:8.7,cy:21.6});tag(k,'해양항만 AX 실증센터(예정)',8.7,21.6,'ax',()=>openRoom('AX'),4.2);
+ ROOMS.push({k,no:'AX',kind:'ax',cx:8.7,cy:21.6});tag(k,'해양항만 AX 실증센터(예정)',13.6,23.6,'ax',()=>openRoom('AX'),2.6);
  /* 전산실 GPU 랙 12개(두 줄 × 6, 가운데 냉복도) — 미래상 실증 기반과 같은 그림체 */
  {const srv=cv(128,256,(x,w,h)=>{x.fillStyle='#1d2740';x.fillRect(0,0,w,h);for(let r=0;r<14;r++){x.fillStyle='#2c3a5e';x.fillRect(10,8+r*17.5,w-20,12);for(let q=0;q<6;q++){x.fillStyle=Math.random()<.6?'#5fe0f5':'#7fe08a';x.fillRect(18+q*12,11+r*17.5,6,6);}}});
   const front=new THREE.MeshBasicMaterial({map:srv}),body=M('#1d2740'),cap=M('#2b3550'),bar=M('#f2c04b');
   const RW=.9,RD=1.25,RH=2.4,yb=E[k]+.4;
-  for(const [py,face] of [[19.7,1],[23.5,-1]])for(let i=0;i<6;i++){const px=3.2+i*(RW+.12);const[x,z]=W(px,py);
+  const GAP=.5;let no=0;
+  for(const [py,face] of [[19.7,1],[23.5,-1]])for(let i=0;i<6;i++){const px=2.5+i*(RW+GAP);const[x,z]=W(px,py);no++;
+    {const lc=document.createElement('canvas');lc.width=128;lc.height=96;const lx=lc.getContext('2d');lx.fillStyle='#ffffff';lx.fillRect(0,0,128,96);lx.fillStyle='#1d2740';lx.font='900 62px "Noto Sans KR",sans-serif';lx.textAlign='center';lx.textBaseline='middle';lx.fillText(String(no).padStart(2,'0'),64,52);
+     const lt=new THREE.CanvasTexture(lc);lt.colorSpace=THREE.SRGBColorSpace;const lm=new THREE.MeshBasicMaterial({map:lt});
+     const top=new THREE.Mesh(new THREE.PlaneGeometry(.72,.54),lm);top.rotation.x=-Math.PI/2;top.position.set(x,yb+RH+.2,z-face*.25);FL[k].inner.add(top);
+     const fr=new THREE.Mesh(new THREE.PlaneGeometry(.6,.45),lm);fr.position.set(x,yb+RH-.35,z+face*(RD/2+.015));if(face<0)fr.rotation.y=Math.PI;FL[k].inner.add(fr);}
     const mats=[body,body,cap,body,face>0?front:body,face<0?front:body];
     const r=mesh(new THREE.BoxGeometry(RW,RH,RD),mats,FL[k].inner);r.position.set(x,yb+RH/2,z);
     const c=mesh(new THREE.BoxGeometry(RW+.04,.1,RD+.06),cap,FL[k].inner);c.position.set(x,yb+RH+.05,z);
     const b=mesh(new THREE.BoxGeometry(RW*.32,.1,RD+.06),bar,FL[k].inner);b.position.set(x,yb+RH+.13,z);}
   const glowM=new THREE.MeshBasicMaterial({color:'#53d6ff'});
-  for(const py of [20.9,21.6,22.3]){const g=rect(3.0,py-.07,9.6,py+.07,E[k]+.42,.03,glowM,FL[k].inner);g.castShadow=false;}
+  for(const py of [20.9,21.6,22.3]){const g=rect(2.0,py-.07,10.6,py+.07,E[k]+.42,.03,glowM,FL[k].inner);g.castShadow=false;}
   // 관제석: 책상·화면 2대·근무자
   rect(11.6,18.2,15.6,19.2,E[k]+.4,.75,M('#ffffff'),FL[k].inner);
   const scr=cv(256,160,(x,w,h)=>{x.fillStyle='#0f1c3a';x.fillRect(0,0,w,h);x.strokeStyle='#5fe0f5';x.lineWidth=5;x.beginPath();for(let i=0;i<=10;i++){const yy=110-Math.sin(i*.8)*35-i*4;i?x.lineTo(20+i*21,yy):x.moveTo(20,yy);}x.stroke();x.fillStyle='#7fe08a';for(let i=0;i<5;i++)x.fillRect(24+i*44,128,26,14);});
