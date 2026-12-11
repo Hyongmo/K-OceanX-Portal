@@ -2365,6 +2365,7 @@ def build(samples):
     shutil.copytree(ROOT / "site/datacentric", dist / "datacentric", dirs_exist_ok=True)
     shutil.copytree(ROOT / "site/neulpureun", dist / "neulpureun", dirs_exist_ok=True)
     shutil.copytree(ROOT / "site/proxihealthcare", dist / "proxihealthcare", dirs_exist_ok=True)
+    shutil.copytree(ROOT / "site/ust21", dist / "ust21", dirs_exist_ok=True)
     updated_at = datetime.now(timezone.utc)
     payload = {"updated_at": updated_at.isoformat(), "sample": bool(samples),
                **({"kept_from_last": failed} if failed else {}),
