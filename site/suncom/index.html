@@ -1909,9 +1909,11 @@ function buildSc(){if(SS.built)return;SS.built=true;
   box.querySelector('.oreset').onclick=e=>{e.stopPropagation();auto=true;autoT=0;man=false;ovO=0;ovZ=1;box.classList.remove('man');setStep(-1);};
   // ── 회사 소개 영상(썬컴 제공)
   const vw=box.querySelector('.mvid'),vd=vw.querySelector('video');let vsrc='';
-  box.querySelector('.mvb').onclick=e=>{e.stopPropagation();auto=false;box.classList.add('man');
+  const mvb=box.querySelector('.mvb');const hasV=!!(MEDIA.VD||{})['501'];if(!hasV)mvb.textContent='▶ 회사 소개 영상(새 창)';
+  /* 층별 안내에는 영상을 넣지 않고, 영상이 든 기업별 확인용 페이지를 새 창으로 엶 */
+  mvb.onclick=e=>{if(!hasV){e.stopPropagation();window.open('https://hyongmo.github.io/K-OceanX-Portal/suncom/#video','_blank','noopener');return;}};mvb.addEventListener('click',e=>{if(!hasV)return;e.stopPropagation();auto=false;box.classList.add('man');
     if(!vsrc){const d=(MEDIA.VD||{})['501'];if(!d)return;try{const s=atob(d.slice(d.indexOf(',')+1)),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);vsrc=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));}catch(_){vsrc=d;}vd.src=vsrc;}
-    vw.classList.add('on');vd.currentTime=0;vd.play().catch(()=>{});};
+    vw.classList.add('on');vd.currentTime=0;vd.play().catch(()=>{});});
   vw.querySelector('.mvx').onclick=e=>{e.stopPropagation();vd.pause();vw.classList.remove('on');};
   // ── 카메라
   const ZC=[[-8,1.5,1],[-4.2,1.5,2.2],[-2,5,-1],[11,1.5,1],[12,1.5,-4]],ZZ=[1.75,1.7,1.0,1.65,1.45];
@@ -1999,7 +2001,7 @@ function buildSc(){if(SS.built)return;SS.built=true;
     if(cur>=0)FOC.set(...ZC[cur]);else FOC.set(0,2.5,-1);camT.lerp(FOC,Math.min(1,dt*2.2));
     const an=.25+orb,el=.62;cam.position.set(camT.x+Math.sin(an)*60*Math.cos(el),camT.y+60*Math.sin(el),camT.z+Math.cos(an)*60*Math.cos(el));cam.lookAt(camT);
     R.render(S,cam);}
-  SS.start=()=>{SS.on=true;auto=true;autoT=0;man=false;ovO=0;ovZ=1;box.classList.remove('man');vw.classList.remove('on');setStep(-1);size();t0=performance.now();last=t0;drawPanel();if(!raf)raf=requestAnimationFrame(frame);};
+  SS.start=()=>{if(hasV&&location.hash==='#video')setTimeout(()=>mvb.click(),900);SS.on=true;auto=true;autoT=0;man=false;ovO=0;ovZ=1;box.classList.remove('man');vw.classList.remove('on');setStep(-1);size();t0=performance.now();last=t0;drawPanel();if(!raf)raf=requestAnimationFrame(frame);};
   SS.stop=()=>{vd.pause();vw.classList.remove('on');};
   addEventListener('resize',()=>{if(SS.on)size();});}
 
