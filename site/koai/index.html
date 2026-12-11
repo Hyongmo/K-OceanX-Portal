@@ -163,7 +163,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(160deg
 </head>
 <body class="ko">
 <div id="media"><div id="ksc"><canvas class="k3"></canvas><div class="khd">㈜코아이 · 군집 해양 오염물 자율 수거<small>작동 모습(연출) · 로봇을 누르면 상세 보기 · 끌어서 돌리기 · 휠로 확대</small></div><button type="button" class="kreset">처음 각도</button><div class="khud"></div><canvas class="kops"></canvas><div class="kparts"><svg></svg></div><div class="kai"><div class="kat">AI 시점 · 온디바이스 오염물 인식</div><canvas></canvas></div><div class="kinfo"></div>
-<div class="klg"><div><i style="background:#ffd23f"></i>구역 지정 해양 군집 로봇청소 · 리더 팔로우형 군집 운항 오염물 수거</div><div><i style="background:#7fe08a"></i>온디바이스 AI 탑재 오염물 인식 · 국산 NPU 기반 14 클래스 객체 인식 데이터 42만 장</div><div><i style="background:#5fe0f5"></i>관제 제어 플랫폼 · 친수 래킷 드럼 방식 해상 오염물 제거(2023 해수부 NET 인증)</div><small>근거: 2026 K-OceanX 입주기업 전시 배너(코아이) · 참고 영상: YTN 사이언스 「[최강기업] 해양 오염물 방제 로봇」 · 바다·부두·로봇 형태·대수·쓰레기 종류·이동 경로는 연출</small></div></div></div>
+<div class="klg"><div><i style="background:#ffd23f"></i>구역 지정 해양 군집 로봇청소 · 리더 팔로우형 군집 운항 오염물 수거</div><div><i style="background:#7fe08a"></i>온디바이스 AI 탑재 오염물 인식 · 국산 NPU 기반 14 클래스 객체 인식 데이터 42만 장</div><div><i style="background:#5fe0f5"></i>관제 제어 플랫폼 · 친수 래킷 드럼 방식 해상 오염물 제거(2023 해수부 NET 인증)</div><small>바다·부두·로봇 형태·대수·쓰레기 종류·이동 경로: 연출</small></div></div></div>
 <aside id="info" class="glass" aria-live="polite"></aside>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -187,7 +187,7 @@ function coHTML(c,back){const rooms=c.room.split('·').map(r=>`<span class="rm${
    ${tech?`<h3>주요 제품·기술</h3><ul class="tech">${tech}</ul>`:''}
    ${ach?`<h3>${bn?'주요 성과·연혁':'주요 실적'}</h3><ul>${ach}</ul>`:''}
    
-   <div class="src">${SRC_CO} · 확인 경로: ${esc(c.src)}${bn?' · 제품·기술, 성과·연혁, 로고: 2026 K-OceanX 입주기업 전시 배너':''}</div>`;}
+   `;}
 /* ===== 코아이(302) 작동 화면: 구역 지정 → 온디바이스 AI 인식 → 리더·팔로워 군집 수거 → 복귀 (연출) ===== */
 const KS={on:false,built:false};
 function buildKoai(){if(KS.built)return;KS.built=true;
@@ -228,15 +228,16 @@ function buildKoai(){if(KS.built)return;KS.built=true;
     if(i%5===0){d.lb=lab(`${KIND[k][0]} ${(.86+rnd()*.12).toFixed(2)}`,'rgba(15,28,58,.85)','#7fe08a',.72);}DEB.push(d);}
   // 수거로봇(형태 연출: 붉은 선체 · 쌍동 부력체 · 앞쪽 래킷 드럼 · 뒤쪽 수거망)
   const bot=(lead)=>{const g=new THREE.Group();S.add(g);
-    for(const z of[-.62,.62]){const p=mk(new THREE.CapsuleGeometry(.26,2.1,4,10),'#2b3038',g,0,.1,z);p.rotation.z=Math.PI/2;}
-    bx(1.7,.42,1.22,'#d7303a',.15,.22,0,g);const nose=bx(.7,.3,1.2,'#d7303a',1.05,.22,0,g);nose.rotation.z=-.35;
-    bx(1.1,.12,1.0,'#24282f',.1,.64,0,g);
-    const drum=new THREE.Group();drum.position.set(1.45,.18,0);g.add(drum);mk(new THREE.CylinderGeometry(.24,.24,1.05,12),'#1d2128',drum).rotation.x=Math.PI/2;
-    for(let i=0;i<6;i++){const f=bx(.06,.18,1.02,'#3a4150',0,0,0,drum);f.position.set(Math.cos(i)*.26,Math.sin(i)*.26,0);f.rotation.z=i;}
-    const bag=new THREE.Group();bag.position.set(-1.05,.32,0);g.add(bag);const bm=bx(.9,.5,1.05,'#f2c94c',0,0,0,bag);bm.position.y=.25;
-    mk(new THREE.CylinderGeometry(.04,.04,.8,6),'#cfd5de',g,-.2,1.05,0);const camB=bx(.26,.2,.3,'#ffffff',-.2,1.4,0,g);
-    const led=mk(new THREE.SphereGeometry(.09,8,6),new THREE.MeshBasicMaterial({color:lead?'#5fe0f5':'#ffffff'}),g,-.2,1.72,0);
-    const cone=(()=>{const geo=new THREE.ConeGeometry(1.25,2.6,16,1,true);geo.translate(0,-1.3,0);geo.rotateZ(Math.PI/2+.42);const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:'#7ff0c8',transparent:true,opacity:.16,depthWrite:false,side:THREE.DoubleSide}));m.position.set(-.05,1.45,0);g.add(m);return m;})();
+    /* 비율: 코아이 제공 사양 길이 3.84 × 폭 1.36 × 높이 0.93 m (화면 1단위 ≈ 1.2 m) */
+    for(const z of[-.37,.37]){const p=mk(new THREE.CapsuleGeometry(.19,2.32,4,10),'#2b3038',g,0,.1,z);p.rotation.z=Math.PI/2;}
+    bx(1.9,.3,.98,'#d7303a',.05,.18,0,g);const nose=bx(.55,.24,.98,'#d7303a',1.1,.18,0,g);nose.rotation.z=-.3;
+    bx(1.0,.08,.8,'#24282f',.0,.48,0,g);
+    const drum=new THREE.Group();drum.position.set(1.55,.18,0);g.add(drum);mk(new THREE.CylinderGeometry(.19,.19,.94,12),'#1d2128',drum).rotation.x=Math.PI/2;
+    for(let i=0;i<6;i++){const f=bx(.05,.14,.92,'#3a4150',0,0,0,drum);f.position.set(Math.cos(i)*.2,Math.sin(i)*.2,0);f.rotation.z=i;}
+    const bag=new THREE.Group();bag.position.set(-1.1,.28,0);g.add(bag);const bm=bx(.7,.34,.9,'#f2c94c',0,0,0,bag);bm.position.y=.17;
+    const camB=bx(.24,.12,.28,'#ffffff',-.25,.56,0,g);
+    const led=mk(new THREE.SphereGeometry(.06,8,6),new THREE.MeshBasicMaterial({color:lead?'#5fe0f5':'#ffffff'}),g,.15,.6,0);
+    const cone=(()=>{const geo=new THREE.ConeGeometry(1.25,2.6,16,1,true);geo.translate(0,-1.3,0);geo.rotateZ(Math.PI/2+.32);const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:'#7ff0c8',transparent:true,opacity:.16,depthWrite:false,side:THREE.DoubleSide}));m.position.set(-.13,.62,0);g.add(m);return m;})();
     let ring=null;if(lead){ring=mk(new THREE.RingGeometry(1.75,1.92,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#5fe0f5',transparent:true,opacity:.75,depthWrite:false}),g,0,.32,0);}
     const L2=lab(lead?'리더 로봇':'팔로워 로봇',lead?'#2f9e9a':'#ffffff',lead?'#ffffff':'#1f2d4d',.8);
     return {g,drum,bag,cone,ring,L:L2,load:0,hd:0,lead,pos:new THREE.Vector3()};};
@@ -260,7 +261,7 @@ function buildKoai(){if(KS.built)return;KS.built=true;
   // ── 로봇 상세(누르면 확대): AI 시점 · 부위 설명 · 정보 카드
   const aiBox=box.querySelector('.kai'),aiC=aiBox.querySelector('canvas'),ax=aiC.getContext('2d'),kinfo=box.querySelector('.kinfo'),kpart=box.querySelector('.kparts'),ksvg=kpart.querySelector('svg');
   const aiCam=new THREE.PerspectiveCamera(58,1.6,.1,90);DEB.forEach((d,i)=>{d.sc=(.84+((i*37)%13)/100).toFixed(2);});
-  const PARTS=[['래킷 드럼 · 오염물 수거',[1.55,.2,0],[90,40]],['수거망',[-1.15,.75,0],[-80,-50]],['카메라 · 온디바이스 AI',[-.2,1.42,0],[40,-78]],['부력체',[.2,.1,.68],[-130,-6]],['리더 표시',[-.6,.32,1.75],[-30,96],true]];
+  const PARTS=[['래킷 드럼 · 오염물 수거',[1.6,.18,0],[90,40]],['수거망',[-1.1,.6,0],[-80,-50]],['카메라 · 온디바이스 AI',[-.25,.66,0],[40,-78]],['부력체',[.2,.1,.45],[-130,-6]],['리더 표시',[-.6,.32,1.75],[-30,96],true]];
   kpart.insertAdjacentHTML('beforeend',PARTS.map(p=>`<span>${p[0]}</span>`).join(''));const pl=[...kpart.querySelectorAll('span')];
   const pv=new THREE.Vector3();const scr=v=>{v.project(cam);return[(v.x+1)/2*box.clientWidth,(1-v.y)/2*box.clientHeight];};
   function partsDraw(){const b=BOTS[FX];kpart.style.opacity=Math.min(1,(zm-1.6)/1);let s='';
@@ -269,7 +270,7 @@ function buildKoai(){if(KS.built)return;KS.built=true;
     ksvg.innerHTML=s;}
   const hideAI=[];S.traverse(o=>{if(o.isSprite)hideAI.push(o);});const SPR=hideAI.slice();DEB.forEach(d=>hideAI.push(d.m));SIG.forEach(l=>hideAI.push(l));BOTS.forEach(b=>{hideAI.push(b.cone);if(b.ring)hideAI.push(b.ring);});
   function aiPass(t){const b=BOTS[FX],w=aiBox.clientWidth,h=aiBox.clientHeight-30,x0=aiBox.offsetLeft,y0=aiBox.offsetTop+30,H=box.clientHeight;
-    b.g.localToWorld(aiCam.position.set(1.0,1.2,0));aiCam.lookAt(b.g.localToWorld(pv.set(7,-1.1,0)));aiCam.aspect=w/h;aiCam.updateProjectionMatrix();
+    b.g.localToWorld(aiCam.position.set(1.2,.95,0));aiCam.lookAt(b.g.localToWorld(pv.set(7,-1.1,0)));aiCam.aspect=w/h;aiCam.updateProjectionMatrix();
     const vis=hideAI.map(o=>o.visible);hideAI.forEach(o=>o.visible=false);
     R.setScissorTest(true);R.setScissor(x0,H-y0-h,w,h);R.setViewport(x0,H-y0-h,w,h);R.render(S,aiCam);R.setScissorTest(false);hideAI.forEach((o,i)=>o.visible=vis[i]);
     const pr=Math.min(2,devicePixelRatio);if(aiC.width!==Math.round(w*pr)){aiC.width=Math.round(w*pr);aiC.height=Math.round(h*pr);}ax.setTransform(pr,0,0,pr,0,0);ax.clearRect(0,0,w,h);
@@ -281,10 +282,10 @@ function buildKoai(){if(KS.built)return;KS.built=true;
     ax.fillStyle='rgba(15,28,58,.7)';ax.fillRect(0,h-22,w,22);ax.fillStyle='#cfe3ff';ax.font='600 12px '+F;ax.fillText(`화면 안 인식 ${hits.length} · 국산 NPU 온디바이스 처리(연출)`,8,h-7);
     if(Math.sin(t*12)>0){ax.fillStyle='#e2484d';ax.beginPath();ax.arc(w-14,12,5,0,7);ax.fill();}}
   const ROWS=[['역할',b=>b.lead?'리더 로봇 · 수거 경로 선도, 팔로워가 뒤따름':'팔로워 로봇 · 리더 뒤 대형 유지'],['AI 인식','온디바이스 AI · 국산 NPU 기반'],['학습 데이터','객체 인식 14 클래스 · 42만 장'],['수거 방식','친수 래킷 드럼 · 2023 해수부 NET 인증'],['관제','관제 제어 플랫폼 연동'],['수상','CES 혁신상(KOBOT) 2024']];
-  const TBD=['크기','운항 속도','1회 수거량','연속 운용 시간'];
+  const SPEC=[['크기','3.84 × 1.36 × 0.93 m'],['운항 속도','2.7 노트'],['1회 수거량','1,080 L'],['연속 운항 시간','5시간']]; /* 장비 사양: 코아이 제공(2026.12) */
   function focus(i){FX=i;const b=BOTS[i];box.classList.add('fx');orbT=orb;elT=13;zmT=2.3;
     kinfo.innerHTML=`<div class="kih"><b>${b.lead?'리더 로봇':'팔로워 로봇 '+i}</b><span class="kbt"><button type="button" class="k0">처음 각도</button><button type="button" class="kx">← 전체 화면</button></span></div><div class="khint">끌어서 돌려 보기 · 휠로 확대·축소</div><table>${ROWS.map(([k2,v])=>`<tr><th>${k2}</th><td>${typeof v==='function'?v(b):v}</td></tr>`).join('')}
-      ${TBD.map(k2=>`<tr class="tbd"><th>${k2}</th><td>코아이 제공 예정</td></tr>`).join('')}<tr><th>현재 적재</th><td class="live"></td></tr></table><small>근거: 2026 K-OceanX 입주기업 전시 배너(코아이) · 로봇 형태·부위 위치는 배너 사진 기준 연출(코아이 확인 예정)</small>`;
+      ${SPEC.map(([k2,v])=>`<tr><th>${k2}</th><td>${v}</td></tr>`).join('')}<tr><th>현재 적재</th><td class="live"></td></tr></table><small>로봇 형태·부위 위치: 연출</small>`;
     kinfo.querySelector('.kx').onclick=e=>{e.stopPropagation();unfocus();};kinfo.querySelector('.k0').onclick=e=>{e.stopPropagation();orbT=0;elT=13;zmT=2.3;};}
   function unfocus(){FX=-1;box.classList.remove('fx');}
   function infoLive(){if(FX<0)return;const l=kinfo.querySelector('.live');if(l)l.textContent=`오염물 ${BOTS[FX].load}개 (화면 연출)`;}
