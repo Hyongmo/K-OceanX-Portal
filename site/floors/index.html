@@ -37,7 +37,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#cfe6f6;font-family:"N
 #nav button.all{justify-content:center;font-weight:800;color:var(--navy);border:1.5px solid rgba(44,62,143,.35);margin-bottom:.2em}
 #nav button.all.on{color:#fff;border-color:var(--navy)}
 #tags{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
-#spot{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .6s;background:radial-gradient(circle at var(--sx,50%) var(--sy,50%),rgba(246,250,255,0) 0,rgba(246,250,255,0) var(--sr,140px),rgba(246,250,255,.58) calc(var(--sr,140px) + 80px))}
+#spot{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .6s;background:rgba(246,250,255,.58);--m1:radial-gradient(circle at var(--sx,50%) var(--sy,50%),transparent 0,transparent var(--sr,140px),#000 calc(var(--sr,140px) + 80px));--m2:radial-gradient(circle at var(--gx,-9999px) var(--gy,-9999px),transparent 0,transparent var(--gr,0px),#000 calc(var(--gr,0px) + 46px));-webkit-mask-image:var(--m1),var(--m2);mask-image:var(--m1),var(--m2);-webkit-mask-composite:source-in;mask-composite:intersect}
 #spot.on{opacity:1}
 .bubble{position:absolute;left:0;top:0;background:#fff;color:var(--navy);font:700 clamp(12px,.9vw,16px)/1.3 "Noto Sans KR",sans-serif;padding:.45em .8em;border-radius:1em;white-space:nowrap;box-shadow:0 3px 10px rgba(20,40,80,.22);will-change:transform}
 .bubble::after{content:'';position:absolute;left:50%;bottom:-.45em;margin-left:-.45em;border:.45em solid transparent;border-bottom:0;border-top-color:#fff}
@@ -1155,9 +1155,10 @@ function focusRoom(no,at){const r=ROOMS.find(r=>r.no===no);if(!r)return;if(cur!=
   flyTo([x+sh*.707+40+ux,y+112+uy,z-sh*.707+40+ux],[x+sh*.707+ux,y+1+uy,z-sh*.707+ux],at?1.3:1.0,zm);openDoors(no);
   /* 고른 기업만 밝게: 화면에 옅은 흰 막, 그 방 자리만 동그랗게 비움 */
   const[rx,rz]=W(r.cx,r.cy);setSpot(no==='ST'?null:new THREE.Vector3(rx,y+1.2,rz),SPOT_R[no]||3.4);}
+let GRB=null; /* 인사하는 사람(스포트라이트에서 밝게 남김) */
 const SPOT={on:false,p:new THREE.Vector3(),r:3.4},SPOT_R={'7F':8,'6F':10,'BTP':5,'AX':5,'RD1':5,'202':6,'203':6};const spotEl=document.getElementById('spot'),_sv=new THREE.Vector3(),_sv2=new THREE.Vector3();
 function setSpot(p,r){if(!p){SPOT.on=false;spotEl.classList.remove('on');return;}SPOT.on=true;SPOT.p.copy(p);SPOT.r=r;spotEl.classList.add('on');}
-function updSpot(){if(!SPOT.on)return;_sv.copy(SPOT.p).project(camera);const sx=(_sv.x+1)/2*innerWidth,sy=(1-_sv.y)/2*innerHeight;let rr=0;for(const[dx,dz]of[[1,0],[0,1],[.7,-.7]]){_sv2.set(SPOT.p.x+dx*SPOT.r,SPOT.p.y,SPOT.p.z+dz*SPOT.r).project(camera);rr=Math.max(rr,Math.hypot((_sv2.x+1)/2*innerWidth-sx,(1-_sv2.y)/2*innerHeight-sy));}spotEl.style.setProperty('--sx',sx.toFixed(0)+'px');spotEl.style.setProperty('--sy',sy.toFixed(0)+'px');spotEl.style.setProperty('--sr',Math.max(70,rr).toFixed(0)+'px');}
+function updSpot(){if(!SPOT.on)return;_sv.copy(SPOT.p).project(camera);const sx=(_sv.x+1)/2*innerWidth,sy=(1-_sv.y)/2*innerHeight;let rr=0;for(const[dx,dz]of[[1,0],[0,1],[.7,-.7]]){_sv2.set(SPOT.p.x+dx*SPOT.r,SPOT.p.y,SPOT.p.z+dz*SPOT.r).project(camera);rr=Math.max(rr,Math.hypot((_sv2.x+1)/2*innerWidth-sx,(1-_sv2.y)/2*innerHeight-sy));}spotEl.style.setProperty('--sx',sx.toFixed(0)+'px');spotEl.style.setProperty('--sy',sy.toFixed(0)+'px');spotEl.style.setProperty('--sr',Math.max(70,rr).toFixed(0)+'px');if(GRB&&GRB.visible){GRB.getWorldPosition(_sv);_sv.y+=.8;_sv2.copy(_sv).x+=1.3;_sv.project(camera);_sv2.project(camera);const gx=(_sv.x+1)/2*innerWidth,gy=(1-_sv.y)/2*innerHeight,gr=Math.hypot((_sv2.x+1)/2*innerWidth-gx,(1-_sv2.y)/2*innerHeight-gy);spotEl.style.setProperty('--gx',gx.toFixed(0)+'px');spotEl.style.setProperty('--gy',gy.toFixed(0)+'px');spotEl.style.setProperty('--gr',Math.max(36,gr).toFixed(0)+'px');}else spotEl.style.setProperty('--gx','-9999px');}
 function show(html){info.innerHTML=`<button class="x" type="button">닫기</button>`+html;info.querySelector('.x').onclick=()=>closeInfo();info.classList.add('open');info.scrollTop=0;}
 /* ===== 코아이(302) 작동 화면: 구역 지정 → 온디바이스 AI 인식 → 리더·팔로워 군집 수거 → 복귀 (연출) ===== */
 const KS={on:false,built:false};
@@ -2369,9 +2370,9 @@ const PEOPLE=(()=>{const A=[];const LEGC=M('#3a4660');
   if(GR)greetStep(dt);}
  /* 기업을 누르면: 문이 열리고 → 한 사람이 걸어 나와 → 보는 쪽(카메라)을 향해 인사 → 기업 소개(연출) */
  let GR=null;const bub=document.createElement('div');bub.className='bubble';bub.setAttribute('aria-hidden','true');document.getElementById('tags').appendChild(bub);bub.style.display='none';
- function ungreet(){if(GR){GR.b.g.parent&&GR.b.g.parent.remove(GR.b.g);GR=null;}bub.style.display='none';}
+ function ungreet(){GRB=null;if(GR){GR.b.g.parent&&GR.b.g.parent.remove(GR.b.g);GR=null;}bub.style.display='none';}
  function greet(d,name,done,later){ungreet();const b=body(d.par,PCOL[(name.length*3)%PCOL.length]);const room=new THREE.Vector3(Math.sin(d.rot),0,Math.cos(d.rot));
-  const p0=d.wp.clone().addScaledVector(room,1.0),p1=d.wp.clone().addScaledVector(room,-.6); /* 문 바로 앞(복도 건너편 벽에 가리지 않게) */b.g.position.copy(p0);b.g.visible=false;
+  const p0=d.wp.clone().addScaledVector(room,1.0),p1=d.wp.clone().addScaledVector(room,-.6); /* 문 바로 앞(복도 건너편 벽에 가리지 않게) */b.g.position.copy(p0);b.g.visible=false;GRB=b.g;
   GR={b,p0,p1,t:-1.2,wt:p0.distanceTo(p1)/1.1,done,later,fired:false,fired2:false};bub.textContent=`안녕하세요! ${name}입니다`;}
  const hv=new THREE.Vector3();
  function greetStep(dt){const G=GR;G.t+=dt;const b=G.b;
