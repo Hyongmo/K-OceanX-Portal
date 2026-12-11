@@ -2361,6 +2361,7 @@ def build(samples):
     shutil.copytree(ROOT / "site/bluehabitat", dist / "bluehabitat", dirs_exist_ok=True)
     shutil.copytree(ROOT / "site/visualcenter", dist / "visualcenter", dirs_exist_ok=True)
     shutil.copytree(ROOT / "site/dataflare", dist / "dataflare", dirs_exist_ok=True)
+    shutil.copytree(ROOT / "site/marinesoft", dist / "marinesoft", dirs_exist_ok=True)
     updated_at = datetime.now(timezone.utc)
     payload = {"updated_at": updated_at.isoformat(), "sample": bool(samples),
                **({"kept_from_last": failed} if failed else {}),
