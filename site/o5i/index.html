@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-OceanX 입주기업 소개 샘플 · ㈜오오아이</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 밝고 단정한 기관 안내, 2030 해양수산 미래상과 같은 결
+   IDEA: 실제 설계 도면으로 세운 K-OceanX 건물을 층별로 열어 보는 안내 모형
+   PICTURE: 화면 전체를 채우는 건물 모형, 층을 고르면 위층이 들려 올라가고 호실 문패가 드러남
+   COLOUR and TYPE: 하늘색 배경, 남색·주황·연두 라벨 / Noto Sans KR
+   LAYOUT: 왼쪽 위 제목과 층 목록, 오른쪽 소개 창, 아래 근거 띠 */
+:root{color-scheme:light;--navy:#2c3e8f;--ink:#1d2a44;--or:#ef7a32;--gr:#6fa82e;--bu:#2f6fb8;--rd:#d9434b;--teal:#1f8a99;--mute:#5a6a88}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#cfe6f6;font-family:"Noto Sans KR",system-ui,sans-serif;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+.sky{position:fixed;left:0;right:0;top:0;height:12vh;pointer-events:none;z-index:1;background:linear-gradient(#bfe0f5 0%,#cde8f7 55%,rgba(205,232,247,0))}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.glass{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);border:1px solid rgba(255,255,255,.8);box-shadow:0 6px 24px rgba(20,40,80,.14)}
+.head{position:fixed;left:clamp(16px,2.4vw,48px);top:clamp(12px,2vw,36px);pointer-events:none}
+.head h1{margin:0;font-weight:900;color:var(--navy);font-size:clamp(30px,3.2vw,62px);line-height:1;letter-spacing:-.01em}
+.head p{margin:.35em 0 0;font-weight:700;color:#34466e;font-size:clamp(14px,1.05vw,21px)}
+#nav{position:fixed;left:clamp(16px,2.4vw,48px);top:calc(clamp(12px,2vw,36px) + clamp(78px,7vw,128px));display:flex;flex-direction:column;gap:clamp(5px,.45vw,9px);width:clamp(230px,17vw,330px);border-radius:16px;padding:clamp(8px,.7vw,14px)}
+#nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:.7em;padding:.5em .75em;border-radius:10px;font:600 clamp(13px,.95vw,18px)/1.3 "Noto Sans KR",sans-serif;color:var(--ink)}
+#nav button b{display:inline-grid;place-items:center;min-width:2.4em;height:2em;border-radius:8px;background:#e6ebf5;color:var(--navy);font-weight:900}
+#nav button:hover{background:rgba(255,255,255,.8)}
+#nav button:focus-visible{outline:3px solid var(--or)}
+#nav button.on{background:var(--navy);color:#fff}
+#nav button.on b{background:#fff;color:var(--navy)}
+#nav button.all{justify-content:center;font-weight:800;color:var(--navy);border:1.5px solid rgba(44,62,143,.35);margin-bottom:.2em}
+#nav button.all.on{color:#fff;border-color:var(--navy)}
+#tags{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+#nav,#info,#fcard,#legend,.bl,.head{z-index:5}
+.tag{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;border:0;color:#fff;font:700 clamp(12px,.88vw,17px)/1.25 "Noto Sans KR",sans-serif;padding:.34em .75em .38em;border-radius:.5em;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.16);transform:translate(-50%,-100%);will-change:transform;background:var(--navy);display:none}
+.tag:hover,.tag:focus-visible{outline:3px solid #fff;outline-offset:1px}
+.tag.ten{background:var(--navy)}.tag.vac{background:var(--gr)}.tag.anc{background:var(--or)}.tag.kmi{background:var(--bu)}.tag.ax{background:var(--rd)}.tag.st{background:var(--or)}
+.tag.sm em{margin-right:0}.tag.sm{padding:.3em .55em}
+.tag.pub{background:rgba(255,255,255,.9);color:#2a3654;font-weight:600;cursor:default;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.tag.pub.lab{cursor:pointer;font-weight:800;color:var(--teal);border:2px solid var(--teal)}
+.tag.fl{font-size:clamp(13px,.95vw,18px);padding:.4em .85em .45em}
+.tag.fl i{font-style:normal;font-weight:900;margin-right:.45em;opacity:.85}
+.tag.lo::after{bottom:auto;top:-6px;border-top:0;border-bottom:6px solid}
+.tag.ten.lo::after{border-bottom-color:var(--navy)}.tag.vac.lo::after{border-bottom-color:var(--gr)}
+.tag em{font-style:normal;font-weight:900;margin-right:.4em}
+.tag::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-bottom:0;border-top-color:inherit}
+.tag.ten::after{border-top-color:var(--navy)}.tag.vac::after{border-top-color:var(--gr)}.tag.anc::after,.tag.st::after{border-top-color:var(--or)}.tag.kmi::after{border-top-color:var(--bu)}.tag.ax::after{border-top-color:var(--rd)}.tag.pub::after{border-top-color:rgba(255,255,255,.9)}.tag.fl::after{border-top-color:var(--navy)}
+#info{position:fixed;right:clamp(12px,1.6vw,30px);top:clamp(12px,2vw,36px);bottom:calc(clamp(12px,1.6vw,28px) + 56px);width:clamp(310px,26vw,480px);border-radius:18px;padding:clamp(18px,1.5vw,28px);overflow:auto;transform:translateX(calc(100% + 40px));transition:transform .45s cubic-bezier(.2,.8,.2,1);font-size:clamp(14px,.95vw,18px);line-height:1.6}
+#info.open{transform:none}
+#info .x{position:sticky;top:0;float:right;all:unset;cursor:pointer;font:700 14px "Noto Sans KR",sans-serif;color:var(--navy);background:#fff;border-radius:999px;padding:.45em 1em;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+#info .x:focus-visible{outline:3px solid var(--or)}
+#info .back{all:unset;cursor:pointer;color:var(--navy);font-weight:700;font-size:.9em;display:inline-block;margin-bottom:.6em}
+#info .rm{display:inline-block;font-weight:900;color:#fff;background:var(--navy);border-radius:8px;padding:.15em .6em;margin-right:.4em}
+#info .rm.vac{background:var(--gr)}#info .rm.anc{background:var(--or)}#info .rm.kmi{background:var(--bu)}#info .rm.ax{background:var(--rd)}#info .rm.st{background:var(--or)}
+#info .chip{display:inline-block;font-weight:700;font-size:.85em;color:var(--navy);background:#e6ebf5;border-radius:999px;padding:.15em .7em}
+#info h2{margin:.5em 0 .1em;font-size:clamp(24px,1.9vw,36px);line-height:1.2;font-weight:900;color:var(--ink)}
+#info .fld{font-weight:700;color:var(--teal);margin-bottom:.8em}
+#info h3{margin:1.1em 0 .4em;font-size:.95em;font-weight:800;color:var(--mute);letter-spacing:.02em}
+#info .intro{margin:0;padding:.7em .9em;background:rgba(255,255,255,.75);border-left:5px solid var(--teal);border-radius:8px;font-weight:600}
+#info ul{list-style:none;margin:0;padding:0}
+#info ul.tech li{display:block;padding:.42em 0 .42em 1em;position:relative;font-weight:600}#info ul.tech li::before{content:'';position:absolute;left:.1em;top:.95em;width:.42em;height:.42em;border-radius:50%;background:var(--teal)}
+#info ul.tech small{display:block;font-weight:500;color:var(--mute);font-size:.9em;margin-top:.1em}
+#info li{display:flex;gap:.7em;padding:.45em 0;border-bottom:1px solid rgba(29,42,68,.1)}
+#info li b{flex:0 0 auto;min-width:3.4em;font-weight:900;color:var(--navy)}
+#info .big{font-size:clamp(28px,2.3vw,44px);font-weight:900;color:var(--navy);line-height:1.1}
+#info .big small{font-size:.45em;font-weight:700;color:var(--mute);margin-left:.3em}
+#info .src{margin-top:1.4em;font-size:.82em;color:var(--mute);line-height:1.5}
+#info .list button{all:unset;cursor:pointer;display:flex;gap:.7em;align-items:center;width:100%;padding:.55em .4em;border-bottom:1px solid rgba(29,42,68,.1);font-weight:700}
+#info .list button:hover{background:rgba(255,255,255,.8)}
+#info .list button b{min-width:3em;color:#fff;background:var(--or);border-radius:6px;text-align:center;font-weight:900}
+#info .list button span{font-weight:500;color:var(--mute);font-size:.85em;margin-left:auto;text-align:right}
+#info .flow{display:flex;flex-wrap:wrap;align-items:center;gap:.35em .3em;margin:.2em 0 .7em}
+#info .flow span{font-weight:800;font-size:.9em;color:#0f1c3a;background:var(--c);border-radius:999px;padding:.3em .7em;white-space:nowrap}
+#info .flow i{font-style:normal;color:var(--mute);font-weight:900}
+#info ul.lg li{align-items:flex-start;font-size:.92em}
+#info ul.lg li i{flex:0 0 auto;width:.9em;height:.9em;border-radius:50%;margin-top:.35em}
+#media{position:fixed;left:calc(clamp(16px,2.4vw,48px) + clamp(230px,17vw,330px) + 24px);right:calc(clamp(12px,1.6vw,30px) + clamp(310px,26vw,480px) + 24px);top:clamp(70px,9vh,110px);bottom:calc(clamp(12px,1.6vw,28px) + 70px);display:flex;align-items:center;justify-content:center;z-index:4;pointer-events:none;opacity:0;transform:scale(.96);transition:opacity .45s,transform .45s}
+#media.open{opacity:1;transform:none}
+#media:not(.open),#media:not(.open) *{pointer-events:none!important}
+#ksc{position:relative;width:100%;height:min(100%,72vw);max-height:100%;border-radius:16px;overflow:hidden;pointer-events:auto;background:linear-gradient(#cfe9fb,#eef8ff 55%);box-shadow:0 16px 44px rgba(15,28,58,.32);border:1px solid rgba(255,255,255,.7)}
+#ksc canvas.k3{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ksc .khd{position:absolute;left:16px;top:14px;font:800 clamp(15px,1.1vw,21px)/1.3 "Noto Sans KR",sans-serif;color:#1f2d4d}
+#ksc .khd small{display:block;font-weight:600;font-size:.72em;color:#2f6fb8}
+#ksc .kreset{all:unset;position:absolute;left:16px;top:clamp(62px,4.6vw,80px);cursor:pointer;font:700 clamp(11px,.78vw,14px)/1 "Noto Sans KR",sans-serif;color:#2f6fb8;background:rgba(255,255,255,.9);border-radius:999px;padding:.45em .9em;opacity:0;pointer-events:none;transition:opacity .3s}#ksc.man:not(.fx) .kreset{opacity:1;pointer-events:auto}#ksc .kreset:focus-visible{outline:3px solid var(--or)}
+#ksc .khud{position:absolute;left:50%;top:clamp(54px,5.2vw,74px);transform:translateX(-50%);display:flex;gap:.35em;align-items:center;background:rgba(15,28,58,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:12px;padding:.45em .7em;font:700 clamp(12px,.86vw,16px)/1.3 "Noto Sans KR",sans-serif;color:#cfe3ff;white-space:nowrap}
+#ksc .khud b{color:#5a6a88}#ksc .khud span{padding:.18em .6em;border-radius:6px;background:rgba(36,54,95,.55)}
+#ksc .khud span.done{background:rgba(59,90,138,.75)}#ksc .khud span.now{background:#ffd36b;color:#0f1c3a}
+#ksc canvas.kops{position:absolute;right:14px;bottom:12px;width:clamp(200px,15.6vw,300px);height:calc(clamp(200px,15.6vw,300px)*.74)}
+#ksc .klg{position:absolute;left:14px;bottom:12px;right:calc(clamp(200px,15.6vw,300px) + 26px);background:rgba(255,255,255,.86);border-radius:10px;padding:.55em .85em;font:600 clamp(11px,.78vw,14px)/1.55 "Noto Sans KR",sans-serif;color:#1f2d4d}
+#ksc .klg i{display:inline-block;width:.75em;height:.75em;border-radius:3px;margin-right:.45em;vertical-align:-.05em}
+#ksc .klg small{display:block;color:#5a6a88;font-weight:500;margin-top:.2em}
+body.ko #legend{opacity:0;pointer-events:none}
+#ksc .kai,#ksc .kinfo{position:absolute;left:16px;width:min(40%,430px);opacity:0;pointer-events:none;transition:opacity .4s}
+#ksc .kai{top:clamp(100px,8.6vw,128px);aspect-ratio:16/10.4;border-radius:12px;overflow:hidden;border:2px solid #7fe08a;box-shadow:0 10px 28px rgba(15,28,58,.35)}
+#ksc .kat{height:30px;line-height:30px;padding:0 .8em;background:#0f1c3a;color:#7fe08a;font:700 13px "Noto Sans KR",sans-serif}
+#ksc .kai canvas{position:absolute;left:0;top:30px;width:100%;height:calc(100% - 30px)}
+#ksc .kinfo{top:calc(clamp(100px,8.6vw,128px) + min(40%,430px)*.68 + 22px);bottom:12px;overflow:auto;background:rgba(255,255,255,.94);border-radius:12px;padding:.8em 1em;font:500 clamp(12px,.8vw,14px)/1.5 "Noto Sans KR",sans-serif;color:#1f2d4d;box-shadow:0 10px 28px rgba(15,28,58,.25)}
+#ksc .kih{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4em}#ksc .kih b{font-size:1.25em;color:#2f6fb8}
+#ksc .kbt{display:flex;gap:.35em}#ksc .khint{font-size:.88em;color:#5a6a88;margin:-.1em 0 .45em}#ksc .kih button.k0{background:#e4ecf7;color:#2f6fb8}
+#ksc .kih button{all:unset;cursor:pointer;font-weight:700;font-size:.92em;color:#fff;background:#2f6fb8;border-radius:999px;padding:.3em .9em}#ksc .kih button:focus-visible{outline:3px solid var(--or)}
+#ksc .kinfo table{width:100%;border-collapse:collapse}#ksc .kinfo th{text-align:left;white-space:nowrap;color:#5a6a88;font-weight:700;padding:.32em .8em .32em 0;vertical-align:top;width:6.2em}
+#ksc .kinfo td{padding:.32em 0;font-weight:600}#ksc .kinfo tr{border-bottom:1px solid #e4eaf2}#ksc .kinfo tr.tbd td{color:#9aa6ba;font-style:italic;font-weight:500}
+#ksc .kinfo small{display:block;margin-top:.6em;color:#5a6a88}
+#ksc .kparts{position:absolute;inset:0;pointer-events:none;opacity:0}#ksc .kparts svg{position:absolute;inset:0;width:100%;height:100%}
+#ksc .kparts line{stroke:#1f2d4d;stroke-width:1.6}#ksc .kparts circle{fill:#ffd36b;stroke:#1f2d4d;stroke-width:1.5}
+#ksc .kparts span{position:absolute;white-space:nowrap;background:#1f2d4d;color:#fff;font:700 clamp(12px,.82vw,15px)/1 "Noto Sans KR",sans-serif;padding:.45em .75em;border-radius:8px}
+#ksc.fx .kai,#ksc.fx .kinfo{opacity:1;pointer-events:auto}#ksc.fx .klg{opacity:0}
+@media(max-width:900px){
+  #media{left:8px;right:8px;top:8px;bottom:calc(34vh + 128px)}
+  body.ko #info{height:34vh}
+  #ksc .khd{left:10px;top:8px;font-size:13px}#ksc .khd small{font-size:10px}
+  #ksc .khud{top:46px;font-size:10px;padding:.35em .45em;gap:.2em;max-width:calc(100% - 16px);flex-wrap:wrap;justify-content:center;white-space:normal}
+  #ksc .khud span{padding:.12em .4em}
+  #ksc .klg{display:none}
+  #ksc canvas.kops{width:118px;height:88px;right:8px;bottom:8px}
+  #ksc .kreset{top:auto;bottom:8px;left:8px}
+  #ksc .kai{top:78px;left:8px;width:48%}
+  #ksc .kinfo{display:none}
+  #ksc .kparts span{font-size:10px;padding:.35em .5em}
+}
+#ksc canvas.k3{touch-action:none}
+#info .note{margin-top:.8em;padding:.6em .8em;border-radius:8px;background:#fff6ea;color:#7a4a14;font-size:.9em;font-weight:600}
+#fcard{position:fixed;left:clamp(16px,2.4vw,48px);bottom:calc(clamp(12px,1.6vw,28px) + 56px);width:clamp(230px,17vw,330px);border-radius:16px;padding:clamp(12px,1vw,18px);font-size:clamp(13px,.88vw,16px);line-height:1.55;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s;pointer-events:none}
+#fcard.open{opacity:1;transform:none;pointer-events:auto}
+#fcard .t{font-weight:900;font-size:1.35em;color:var(--navy)}
+#fcard .a{font-weight:700;color:var(--teal);margin:.1em 0 .4em}
+#fcard .s{color:var(--mute);font-size:.85em;margin-top:.5em}
+#legend{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(clamp(12px,1.6vw,28px) + 56px);display:flex;gap:.4em 1.1em;flex-wrap:wrap;justify-content:center;border-radius:999px;padding:.5em 1.2em;font:600 clamp(12px,.82vw,15px)/1.3 "Noto Sans KR",sans-serif;opacity:0;transition:opacity .4s;pointer-events:none}
+#legend.open{opacity:1}
+#axlg{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(clamp(12px,1.6vw,28px) + 56px);border-radius:14px;padding:.55em 1em;font:600 clamp(12px,.82vw,15px)/1.6 "Noto Sans KR",sans-serif;color:#1f2d4d;opacity:0;transition:opacity .5s;pointer-events:none;z-index:5;max-width:min(760px,46vw)}
+#axlg.open{opacity:1}
+#axlg i{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.45em;vertical-align:-1px}
+@media(max-width:900px){#axlg{display:none}}
+#legend i{display:inline-block;width:.85em;height:.85em;border-radius:3px;margin-right:.35em;vertical-align:-1px}
+.bl{position:fixed;left:clamp(12px,1.6vw,30px);right:clamp(12px,1.6vw,30px);bottom:clamp(12px,1.6vw,28px);display:flex;align-items:center;gap:12px;min-height:46px;border-radius:999px;padding:0 10px 0 16px;font-size:clamp(11px,.75vw,14px);color:#3d4f72}
+.bl .org{display:flex;align-items:center;gap:10px;padding-right:12px;border-right:1px solid #b9c3d6;flex:0 0 auto}
+.bl .org img{height:22px;width:auto;display:block}
+.bl .src{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bl button{font:700 14px "Noto Sans KR",sans-serif;min-height:38px;padding:0 16px;border-radius:999px;border:0;background:var(--navy);color:#fff;cursor:pointer;flex:0 0 auto}
+.bl button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.bl .hint{flex:0 0 auto;color:#4b5d80;font-weight:600}
+.load{position:fixed;inset:0;display:grid;place-items:center;font-weight:700;color:var(--navy);font-size:18px}
+@media(max-width:900px){
+  #nav{top:auto;bottom:calc(clamp(12px,1.6vw,28px) + 56px);left:8px;right:8px;width:auto;flex-direction:row;overflow-x:auto;padding:6px}
+  #nav button{flex:0 0 auto;font-size:12px;padding:.35em .55em}
+  #nav button span{display:none}
+  #fcard,#legend{display:none}
+  #info{left:8px;right:8px;width:auto;top:auto;height:55vh;bottom:calc(clamp(12px,1.6vw,28px) + 112px);transform:translateY(calc(100% + 140px))}
+  .bl .hint{display:none}
+}
+
+html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(160deg,#cfe7f6 0%,#e4f2e6 60%,#d8ecd2 100%)}
+#media{left:clamp(12px,1.6vw,30px)!important;top:clamp(12px,2vw,36px)!important;bottom:clamp(12px,1.6vw,28px)!important}
+#info{bottom:clamp(12px,1.6vw,28px)!important}
+#info .x{display:none}
+@media(max-width:900px){#media{left:8px!important;right:8px!important;top:8px!important;bottom:calc(44vh + 16px)!important}#info{left:8px!important;right:8px!important;width:auto!important;top:auto!important;bottom:8px!important;height:44vh!important}}
+#osc{position:relative;width:100%;height:min(100%,72vw);max-height:100%;border-radius:16px;overflow:hidden;pointer-events:auto;background:linear-gradient(#d9ecfa,#f3f9ff 60%);box-shadow:0 16px 44px rgba(15,28,58,.32);display:none}
+#media.o5 #ksc{display:none}#media.o5 #osc{display:block}
+#osc canvas.o3{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#osc .ohd{position:absolute;left:16px;top:14px;font:800 clamp(15px,1.1vw,21px)/1.3 "Noto Sans KR",sans-serif;color:#1f2d4d;pointer-events:none}
+#osc .ohd small{display:block;font-weight:600;font-size:.72em;color:#2f6fb8}
+#osc .ohud{position:absolute;left:50%;top:clamp(54px,5.2vw,74px);transform:translateX(-50%);display:flex;gap:.35em;align-items:center;white-space:nowrap;background:rgba(15,28,58,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:10px;padding:.4em .55em;font:700 clamp(11px,.8vw,15px)/1.2 "Noto Sans KR",sans-serif;color:#fff}
+#osc .ohud b{color:#8fa0c4}#osc .ohud button{all:unset;cursor:pointer;padding:.25em .7em;border-radius:6px;background:rgba(36,54,95,.55)}
+#osc .ohud button.done{background:rgba(59,90,138,.75)}#osc .ohud button.now{background:#ffd36b;color:#0f1c3a}#osc .ohud button:focus-visible{outline:3px solid var(--or)}
+#osc .oreset{all:unset;position:absolute;left:16px;top:clamp(62px,4.6vw,80px);cursor:pointer;font:700 clamp(11px,.78vw,14px)/1 "Noto Sans KR",sans-serif;color:#2f6fb8;background:rgba(255,255,255,.9);border-radius:999px;padding:.5em .9em;opacity:0;transition:opacity .3s}
+#osc.man .oreset{opacity:1}
+#osc .ocard{position:absolute;left:14px;bottom:12px;max-width:min(62%,620px);background:rgba(255,255,255,.94);border-radius:12px;padding:.7em 1em;font:600 clamp(12px,.84vw,15px)/1.55 "Noto Sans KR",sans-serif;color:#1f2d4d;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;box-shadow:0 8px 22px rgba(15,28,58,.22)}
+#osc .ocard.on{opacity:1;transform:none}#osc .ocard b{color:#2f6fb8;font-size:1.12em}#osc .ocard ul{margin:.3em 0 0;padding-left:1.1em}
+#osc .onote{position:absolute;right:14px;bottom:12px;font:600 clamp(10px,.7vw,13px)/1 "Noto Sans KR",sans-serif;color:#5a6a88;background:rgba(255,255,255,.8);border-radius:999px;padding:.4em .8em}
+#info h3+ul.areas{margin-top:.2em}#info ul.areas li{display:block}#info ul.areas li b{display:block;color:var(--navy)}#info ul.areas li span{font-weight:500}
+#info .web{display:inline-block;margin-top:.5em;font-weight:700;color:var(--bu);text-decoration:none;border-bottom:1.5px solid currentColor}
+@media(max-width:900px){
+  #osc .ohd{left:10px;top:8px;font-size:13px}#osc .ohd small{font-size:10px}
+  #osc .ohud{top:46px;font-size:10px;padding:.35em .45em;gap:.2em;max-width:calc(100% - 16px);flex-wrap:wrap;justify-content:center;white-space:normal}
+  #osc .ocard{max-width:calc(100% - 16px);left:8px;bottom:8px;font-size:11px}#osc .onote{display:none}
+}
+</style>
+</head>
+<body class="ko">
+<div id="media" class="o5"><div id="osc"><canvas class="o3"></canvas><div class="ohd">㈜오오아이 · Agentic AI 해양과학 연구·업무 지원<small>작동 모습(연출) · 단계를 누르면 해당 사업 보기 · 끌어서 돌리기 · 휠로 확대</small></div><button type="button" class="oreset">자동 안내</button><div class="ohud"></div><div class="ocard"></div><div class="onote">장면의 장비·사람·움직임은 연출</div></div></div>
+<aside id="info" class="glass" aria-live="polite"></aside>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+const CO1={"name": "㈜오오아이 (O5I)", "type": "스타트업", "room": "206", "field": "Agentic AI 기반 해양과학기술 연구·업무효율화 플랫폼, 정보분석·컨설팅·교육", "intro": "Agentic AI 기반 해양과학기술 연구 및 업무효율화 플랫폼 개발·컨설팅과 정보분석 서비스. 해양과학 연구 경력의 대표가 기술을 직접 개발", "ach": [{"t": "법인 전환 · K-OceanX 입주(본점 이전)", "y": "2026"}, {"t": "창업", "y": "2025"}], "src": "홈페이지 + 전시 배너(2026)", "short": "오오아이", "base": ["해양 공공데이터 수집 체계 · 자체 연산 서버", "위성·항공·드론 영상 AI 분석", "한글 문서 변환 도구 자체 개발", "보유 지식재산: 특허 등록 1건 · 출원 4건, 소프트웨어 저작권 등록 7건"], "areas": [["해양 R&D 기획·정보분석", ["연구과제 기획 자동화", "R&D 역량 진단", "정책·R&D·국제 동향 정기 보고서"]], ["해양·환경 AI", ["해양 기상·해황 정보 시각화", "위성·항공 영상 AI 분석", "해양쓰레기 탐지·피복도 분석"]], ["AI 에이전트·업무 자동화", ["문서 변환·서식 자동 적용", "지식 검색 기반 업무 지원", "다중 에이전트 업무 자동화"]], ["교육·AX 컨설팅", ["해양 분야 AI 활용 교육", "기관 맞춤형 AI 전환 컨설팅"]]], "perf": [["교육", ["부산테크노파크 해양 공공데이터 AX 교육과정 · 전문·시민 5회, 연인원 75명, 만족도 4.64/5", "KMI 원내 AX 세미나 2일(강의·실습)", "해양보전·해양환경 분야 교육자료 공개"]], ["자문", ["KIOST 심해과학연구센터 전문가회의 자문(7월)", "극지연구소 남극 지역모델 경계자료 확보 자문(10월)", "KMI 개인 AX 환경 구축 자문 5회(11월)", "청소년 해양보전 프로그램 자문 2건 · 하천 해양쓰레기 유출 모의 검토 자문", "K-OceanX 입주기업 해양바이오 기술자료 자문"]], ["용역·서비스", ["해양환경 분야 AX 및 정보분석 서비스 용역(상·하반기)", "어민 교육 실적관리 대시보드 개발", "AI 시연·웹 서비스 개발 2건", "카카오 PlayMCP 공개 AI 서비스 2종 등록 심사 중(해양관광·사회경제 통계)"]], ["지식재산·연구", ["특허 출원 4건 · 소프트웨어 저작권 7건", "국제학술지 논문 투고(심사 중)"]]], "coop": ["해양 자료 수집·분석·시각화가 필요한 연구·사업", "기관·기업의 AI 전환(AX) 교육과 컨설팅", "Agentic AI 기반 업무 자동화와 AI 친화적 자료 생성 및 관리", "해양 공공데이터 기반 서비스 공동 개발"], "web": "www.ocean5i.com"};
+const BAN={'206':{"tech": [["해양 데이터스피어", "7도메인 32소스 통합 레이크"], ["해양 MCP", "데이터·AI를 잇는 표준화·검증 계층"], ["해양 AI", "위성·드론 영상분석·Agentic 자동화"], ["AI Virtual Lab", "멀티에이전트 연구 플랫폼"]], "hist": [["2026", ["4월 법인 전환 · 9월 K-OceanX 입주(본점 이전)", "과기정통부 Agentic AI Alliance 참여"]], ["2025", ["1월 창업, 부산광역시 해안수중쓰레기 관리지원 용역 수주", "인공지능 기반 인증부표 식별 특허 등록(10-2835244)"]]]}};
+const MEDIA={LG:{'206':"data:image/jpeg;base64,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"}};
+const SRC_CO = '자료: KMI 「K-OceanX 입주기업 분석」(2026.11) 기업 개요';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const info=document.getElementById('info');
+function coHTML(c,back){const rooms=c.room.split('·').map(r=>`<span class="rm${c.type==='스타트업'?' st':''}">${r}호</span>`).join('');
+  const bn=BAN[c.room.split('·')[0]];
+  const ach=bn?bn.hist.map(([y,ls])=>`<li><b>${y?esc(y):''}</b><span>${ls.map(esc).join('<br>')}</span></li>`).join(''):c.ach.map(a=>`<li><b>${esc(a.y)}</b><span>${esc(a.t)}</span></li>`).join('');
+  const tech=bn?bn.tech.map(([a,s])=>`<li><span>${esc(a)}${s?`<small>${esc(s)}</small>`:''}</span></li>`).join(''):'';
+  return `${back?'<button class="back" type="button">← 스타트업 목록</button><br>':''}${rooms}<span class="chip">${c.type}</span>
+   ${MEDIA.LG[c.room.split('·')[0]]?`<img class="logo" src="${MEDIA.LG[c.room.split('·')[0]]}" alt="${esc(c.short)} 로고">`:''}<h2>${esc(c.name)}</h2><div class="fld">${esc(c.field)}</div>
+   ${c.intro?`<h3>기업 소개</h3><p class="intro">${esc(c.intro)}</p>`:''}
+   ${tech?`<h3>주요 제품·기술</h3><ul class="tech">${tech}</ul>`:''}
+   ${c.areas?`<h3>사업 영역</h3><ul class="areas">${c.areas.map(([a,l])=>`<li><b>${esc(a)}</b><span>${l.map(esc).join(' · ')}</span></li>`).join('')}</ul>`:''}
+   ${c.base?`<h3>기술 기반</h3><ul class="areas">${c.base.map(a=>`<li><span>${esc(a)}</span></li>`).join('')}</ul>`:''}
+   ${c.perf?`<h3>2026 실적</h3><ul class="areas">${c.perf.map(([a,l])=>`<li><b>${esc(a)}</b><span>${l.map(esc).join('<br>')}</span></li>`).join('')}</ul>`:''}
+   ${ach?`<h3>${bn?'주요 성과·연혁':'주요 실적'}</h3><ul>${ach}</ul>`:''}
+   ${c.coop?`<h3>함께하고 싶은 일</h3><ul class="areas">${c.coop.map(a=>`<li><span>${esc(a)}</span></li>`).join('')}</ul>`:''}
+   ${c.web?`<a class="web" href="https://${esc(c.web)}" target="_blank" rel="noopener">홈페이지 ${esc(c.web)} ↗</a>`:''}
+   
+   `;}
+/* ===== 오오아이(206) 작동 화면: 해양 자료 수집 → AI 분석 → 에이전트 업무 자동화 → 교육·AX 컨설팅 (연출) ===== */
+const OS={on:false,built:false};
+function buildO5i(){if(OS.built)return;OS.built=true;
+  const box=document.getElementById('osc'),cv=box.querySelector('canvas.o3');
+  const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.outputColorSpace=THREE.SRGBColorSpace;
+  const S=new THREE.Scene();const cam=new THREE.OrthographicCamera(-1,1,1,-1,.1,500);
+  S.add(new THREE.HemisphereLight('#ffffff','#8fb9d6',1.6));const sun=new THREE.DirectionalLight('#ffffff',1.35);sun.position.set(12,30,14);S.add(sun);
+  const L=(c,o={})=>new THREE.MeshLambertMaterial({color:c,...o});const B=c=>new THREE.MeshBasicMaterial({color:c});
+  const mk=(geo,mat,par=S,x=0,y=0,z=0)=>{const m=new THREE.Mesh(geo,typeof mat==='string'?L(mat):mat);m.position.set(x,y,z);par.add(m);return m;};
+  const bx=(w,h,d,c,x,y,z,par=S)=>mk(new THREE.BoxGeometry(w,h,d),c,par,x,y+h/2,z);
+  const F='"Noto Sans KR",sans-serif';
+  const lab=(t,bg,fg,h=1.3)=>{const c=document.createElement('canvas'),x=c.getContext('2d');x.font='700 64px '+F;const w=Math.ceil(x.measureText(t).width)+56;c.width=w;c.height=96;
+    x.fillStyle=bg;x.beginPath();x.roundRect(0,0,w,96,22);x.fill();x.fillStyle=fg;x.font='700 64px '+F;x.textBaseline='middle';x.fillText(t,28,52);
+    const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,transparent:true}));sp.scale.set(h*w/96,h,1);sp.renderOrder=20;S.add(sp);return sp;};
+  const cvTex=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return{c,x:c.getContext('2d'),t};};
+  /* 구역 중심(x): 바다 -15.5 · 서버 -2 · 에이전트 7.5 · 교육장 18.5 */
+  /* 2×2 배치(월드 중심): 뒤 왼쪽 바다 · 뒤 오른쪽 서버 · 앞 오른쪽 에이전트 · 앞 왼쪽 교육장 */
+  const ZC=[[-4.75,-11],[8.5,-11],[9.05,8],[-4.2,8]];
+  const grp=(m0,ox,oz)=>{const g=new THREE.Group();g.position.set(ox,0,oz);S.children.slice(m0).forEach(k=>g.add(k));S.add(g);return g;};
+  let M0=S.children.length;
+  // ── 1. 바다: 수온·파고를 색으로(해황 시각화), 위성·드론 영상 수집, 해양쓰레기 탐지
+  const SEA=new THREE.PlaneGeometry(17,17,34,34);SEA.rotateX(-Math.PI/2);const col=new Float32Array(SEA.attributes.position.count*3);SEA.setAttribute('color',new THREE.BufferAttribute(col,3));
+  const sea=mk(SEA,new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true}),S,-15.5,0,0);const SP=SEA.attributes.position,SY=new Float32Array(SP.count);for(let i=0;i<SP.count;i++)SY[i]=SP.getY(i);
+  const C1=new THREE.Color('#2f7fd0'),C2=new THREE.Color('#38c0c8'),C3=new THREE.Color('#f2d35b'),C4=new THREE.Color('#f08a4b'),tc=new THREE.Color();
+  const heat=(x,z,t)=>.5+.32*Math.sin(x*.32+t*.25)*Math.cos(z*.28-t*.18)+.18*Math.sin((x-z)*.2+t*.4);
+  bx(17.4,.5,17.4,'#d6dde4',-15.5,-.75,0);
+  const SAT=new THREE.Group();S.add(SAT);bx(1.1,.9,.9,'#e8ecf1',0,0,0,SAT);for(const s of[-1,1]){const p=bx(1.9,.05,.9,'#2a4f9a',s*1.55,.42,0,SAT);}mk(new THREE.CylinderGeometry(.18,.28,.3,12),'#c9d1db',SAT,0,-.1,0);
+  const satCone=(()=>{const g=new THREE.ConeGeometry(2.2,10,20,1,true);g.translate(0,-5,0);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:'#9fe6ff',transparent:true,opacity:.13,depthWrite:false,side:THREE.DoubleSide}));SAT.add(m);return m;})();
+  const satL=lab('위성 영상','#2a4f9a','#ffffff',.85);
+  const DR=new THREE.Group();S.add(DR);bx(.6,.16,.6,'#ffffff',0,0,0,DR);const PROPS=[];for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]]){bx(.62,.05,.06,'#55606b',a*.22,.08,b*.22,DR).rotation.y=a*b*.78;const p=mk(new THREE.CylinderGeometry(.2,.2,.02,12),new THREE.MeshBasicMaterial({color:'#cfe9ff',transparent:true,opacity:.6}),DR,a*.42,.18,b*.42);PROPS.push(p);}
+  const drCone=(()=>{const g=new THREE.ConeGeometry(1.4,3.6,16,1,true);g.translate(0,-1.8,0);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:'#7fe08a',transparent:true,opacity:.14,depthWrite:false,side:THREE.DoubleSide}));DR.add(m);return m;})();
+  const drL=lab('드론 촬영','#ffffff','#1f2d4d',.8);
+  let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+  const DEB=[];const dbox=new THREE.EdgesGeometry(new THREE.BoxGeometry(.9,.6,.9));
+  for(let i=0;i<14;i++){const x=-22.5+rnd()*14,z=-6.8+rnd()*13.6,k=i%3;const g=new THREE.Group();g.position.set(x,.18,z);S.add(g);
+    if(k===0)bx(.5,.18,.36,'#fbfbf7',0,-.08,0,g);else if(k===1){const c=mk(new THREE.CylinderGeometry(.12,.12,.5,8),'#a6dcf2',g);c.rotation.z=Math.PI/2;}else{const n=mk(new THREE.TorusKnotGeometry(.24,.05,30,5,2,3),'#3d6b4a',g);n.scale.y=.35;}
+    g.rotation.y=rnd()*6.3;const m=new THREE.LineSegments(dbox,new THREE.LineBasicMaterial({color:'#7fe08a',depthTest:false,transparent:true,opacity:0}));m.position.set(x,.3,z);m.renderOrder=15;S.add(m);DEB.push({g,m,x,z,on:0});}
+  const z1L=lab('해양 자료 수집','#1f8a99','#ffffff');z1L.position.set(-15.5,3.2,7.6);
+  grp(M0,10.75,-9);M0=S.children.length;
+  // ── 2. 자체 연산 서버 · AI 분석(위성·항공 영상 분석, 해양쓰레기 탐지·피복도, 해황 시각화)
+  bx(9.5,.25,17,'#eef1f4',-2,-.25,0);bx(9.5,.04,.12,'#9aa3ad',-2,0,8.44);
+  /* 작은 서버 한 대(규모는 확인하지 못해 연출) */
+  const LED=[];bx(.62,1.15,.95,'#26303f',-5.9,0,2.4);for(let j=0;j<2;j++){const m=bx(.42,.05,.02,new THREE.MeshBasicMaterial({color:'#5fe0f5'}),-5.9,.78+j*.16,2.89);LED.push(m);}
+  const srvL=lab('자체 연산 서버','#26303f','#cfe3ff',.85);srvL.position.set(-5.9,2.2,2.4);
+  const P1=cvTex(420,280),P2=cvTex(420,280);
+  const pan=(T,x,z,ry)=>{const m=mk(new THREE.PlaneGeometry(4.2,2.8),new THREE.MeshBasicMaterial({map:T.t,side:THREE.DoubleSide}),S,x,3.2,z);m.rotation.y=ry;const f=mk(new THREE.PlaneGeometry(4.4,3.0),B('#0f1c3a'),S,x,3.2,z);f.rotation.y=ry;f.position.addScaledVector(new THREE.Vector3(Math.sin(ry),0,Math.cos(ry)),-.02);return m;};
+  pan(P1,-3.6,1.2,.35);pan(P2,0.9,1.2,-.25);
+  const z2L=lab('AI 분석 · 영상·해황','#2f6fb8','#ffffff');z2L.position.set(-2,3.2,7.6);
+  grp(M0,10.5,-9);M0=S.children.length;
+  // ── 3. AI 에이전트 업무 자동화: 지식 검색 → 분석 → 문서 작성 → 서식 검토 → 보고서·한글 문서
+  bx(8.4,.25,17,'#eef1f4',7.5,-.25,0);
+  const AG=[['지식 검색','#6c5ce7',5.2,-3.8],['분석','#2f9e9a',9.6,-3.4],['문서 작성','#ef7a32',9.8,1.0],['서식 검토','#d9434b',5.4,1.4]].map(([n,c,x,z])=>{const g=new THREE.Group();g.position.set(x,0,z);S.add(g);
+    mk(new THREE.CylinderGeometry(.9,.9,.12,6),'#dfe5ec',g,0,.06,0);const body=mk(new THREE.CapsuleGeometry(.36,.5,4,10),'#f7f8fa',g,0,.85,0);const head=mk(new THREE.SphereGeometry(.34,14,10),c,g,0,1.62,0);
+    const eye=mk(new THREE.BoxGeometry(.36,.08,.06),B('#ffffff'),g,0,1.66,.31);const ring=mk(new THREE.TorusGeometry(.62,.03,6,30),B(c),g,0,.2,0);ring.rotation.x=Math.PI/2;
+    const l=lab(n+' 에이전트',c,'#ffffff',.78);l.position.set(x,2.7,z);return{g,head,ring,x,z,c};});
+  const KB=mk(new THREE.CylinderGeometry(.9,.9,1.2,20),'#c9d6ff',S,7.6,.6,-6.6);mk(new THREE.CylinderGeometry(.92,.92,.1,20),'#6c5ce7',S,7.6,1.25,-6.6);const kbL=lab('지식 저장소','#ffffff','#3d3480',.75);kbL.position.set(7.6,2.1,-6.6);
+  const STK={x:7.5,z:5.4};bx(2.2,.3,1.6,'#c8a27a',STK.x,0,STK.z);const stackL=lab('보고서 · 한글 문서','#ffffff','#1f2d4d',.8);stackL.position.set(STK.x,2.6,STK.z);
+  const SHEETS=[];const sheetGeo=new THREE.BoxGeometry(.9,.03,1.2);for(let i=0;i<14;i++){const m=mk(sheetGeo,'#ffffff',S);m.visible=false;SHEETS.push(m);}
+  const FLY=[];for(let i=0;i<5;i++){const g=new THREE.Group();S.add(g);bx(.8,.02,1.05,'#ffffff',0,0,0,g);for(let j=0;j<4;j++)bx(.6,.021,.06,'#9aa8bc',0,.0,-.35+j*.2,g);g.visible=false;FLY.push(g);}
+  const z3L=lab('에이전트 업무 자동화','#ef7a32','#ffffff');z3L.position.set(7.5,5.4,8.6);
+  grp(M0,1.55,9);M0=S.children.length;
+  // ── 4. 교육·AX 컨설팅: 화면(앞 단계 결과) 앞 강사, 노트북 실습 수강생, 옆 기관 컨설팅 탁자
+  bx(18.1,.25,17,'#f2e9dc',15.05,-.25,0);bx(18.1,3.4,.25,'#f7f8fa',15.05,0,-8.4);
+  const SCR=cvTex(640,360);bx(7.6,4.35,.12,'#1f2d4d',17.5,.35,-8.22);const scr=mk(new THREE.PlaneGeometry(7.2,4.05),new THREE.MeshBasicMaterial({map:SCR.t}),S,17.5,2.55,-8.14);
+  const person=(x,z,c,sit,ry)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;S.add(g);const hip=sit?.45:.0;
+    mk(new THREE.CylinderGeometry(.24,.28,.8,10),c,g,0,hip+(sit?.55:1.15),0);const h=mk(new THREE.SphereGeometry(.22,12,10),'#f1c9a5',g,0,hip+(sit?1.18:1.8),0);
+    if(!sit){mk(new THREE.CylinderGeometry(.1,.1,.75,6),'#2b3447',g,-.11,.38,0);mk(new THREE.CylinderGeometry(.1,.1,.75,6),'#2b3447',g,.11,.38,0);}
+    else bx(.5,.45,.45,'#4a5568',0,0,.05,g);return{g,h};};
+  const ins=person(13.6,-6.4,'#2c3e8f',false,Math.PI);const pt=mk(new THREE.CylinderGeometry(.025,.025,1.2,5),'#333',ins.g,.32,1.4,.3);pt.rotation.x=.8;
+  const insL=lab('강사','#2c3e8f','#ffffff',.75);insL.position.set(13.6,3.3,-6.4);
+  const ST=[];const CL=['#ef7a32','#2f9e9a','#6c5ce7','#d9434b','#2f6fb8','#6fa82e'];const LAP=[];
+  for(let r=0;r<4;r++)for(let c=0;c<5;c++){const x=12.2+c*2.35,z=-2.4+r*2.55;bx(1.7,.72,.9,'#d7c2a3',x,0,z-.85);
+    const lp=new THREE.Group();lp.position.set(x,.74,z-.8);S.add(lp);bx(.56,.03,.42,'#c9ced6',0,0,0,lp);const sc=bx(.52,.36,.03,new THREE.MeshBasicMaterial({color:'#7fd3f0'}),0,.02,-.2,lp);sc.rotation.x=-.25;LAP.push(sc);
+    ST.push(person(x,z,CL[(r*5+c)%6],true,0));}
+  mk(new THREE.CylinderGeometry(1.35,1.35,.08,24),'#ffffff',S,8.1,.74,-2.2);mk(new THREE.CylinderGeometry(.12,.12,.74,8),'#9aa3ad',S,8.1,.37,-2.2);
+  [[0,-1.9],[1.9,0],[0,1.9],[-1.9,0]].forEach(([a,b],i)=>{const p=person(8.1+a,-2.2+b,['#2c3e8f','#7a8699','#5a6a88','#ef7a32'][i],true,Math.atan2(a,b));ST.push(p);});
+  bx(2.2,1.5,.08,'#ffffff',8.1,.9,-6.6);const cnL=lab('기관 맞춤형 AX 컨설팅','#ffffff','#2c3e8f',.8);cnL.position.set(8.1,3.4,-2.2);
+  const z4L=lab('교육 · AX 컨설팅','#2c3e8f','#ffffff',1.5);z4L.position.set(15.05,5.6,8.6);
+  const eduL=lab('부산테크노파크 교육 5회 · 연인원 75명','#ffd36b','#1f2d4d',.95);eduL.position.set(17.5,5.6,-8.2);
+  grp(M0,-19.25,9);
+  // ── 자료 흐름(빛 점): 바다 → 서버 → 에이전트 → 교육장 화면
+  const FLOW=[];const fg=new THREE.SphereGeometry(.14,8,6);
+  const lane=(a,b,h,c)=>new THREE.QuadraticBezierCurve3(new THREE.Vector3(...a),new THREE.Vector3((a[0]+b[0])/2,h,(a[2]+b[2])/2),new THREE.Vector3(...b));
+  const LANES=[[lane([-3,.8,-9],[4.6,1.1,-6.6],3.5,0),'#7fe08a'],[lane([11,2.4,-7.8],[6.75,1.6,5.2],5,0),'#5fe0f5'],[lane([9.15,1.6,14.2],[-1.75,3,.9],6.5,0),'#ffd36b']];
+  LANES.forEach(([cu,c],li)=>{for(let i=0;i<9;i++){const m=mk(fg,B(c),S);FLOW.push({m,cu,u:i/9,li});}});
+  // ── 화면 위 단계 표시 · 설명 카드
+  const STEPS=[['해양 자료 수집',['해양 공공데이터 수집 체계 · 자체 연산 서버','위성·항공·드론 영상']],
+    ['AI 분석',['위성·항공 영상 AI 분석','해양쓰레기 탐지·피복도 분석','해양 기상·해황 정보 시각화(수온·파고 색)']],
+    ['에이전트 업무 자동화',['다중 에이전트 업무 자동화 · 지식 검색 기반 업무 지원','문서 변환·서식 자동 적용(한글 문서 변환 도구 자체 개발)','연구과제 기획 자동화 · 정책·R&D·국제 동향 정기 보고서']],
+    ['교육·AX 컨설팅',['부산테크노파크 해양 공공데이터 AX 교육과정 · 전문·시민 5회, 연인원 75명, 만족도 4.64/5','KMI 원내 AX 세미나 2일(강의·실습)','해양 분야 AI 활용 교육 · 기관 맞춤형 AI 전환 컨설팅']]];
+  const hud=box.querySelector('.ohud');hud.innerHTML=STEPS.map((s,i)=>(i?'<b>→</b>':'')+`<button type="button" data-i="${i}">${s[0]}</button>`).join('');const chips=[...hud.querySelectorAll('button')];
+  const card=box.querySelector('.ocard');
+  let cur=-1,auto=true,autoT=0,man=false;
+  const setStep=(i)=>{cur=i;chips.forEach((c,j)=>{c.classList.toggle('now',j===i);c.classList.toggle('done',i>=0&&j<i);});
+    if(i<0){card.classList.remove('on');return;}card.innerHTML=`<b>${i+1}. ${STEPS[i][0]}</b><ul>${STEPS[i][1].map(s=>`<li>${s}</li>`).join('')}</ul>`;card.classList.add('on');};
+  chips.forEach(c=>c.onclick=e=>{e.stopPropagation();auto=false;box.classList.add('man');setStep(+c.dataset.i);});
+  box.querySelector('.oreset').onclick=e=>{e.stopPropagation();auto=true;autoT=0;man=false;ovO=0;ovZ=1;box.classList.remove('man');setStep(-1);};
+  // ── 카메라: 끌어서 돌리기 · 휠 확대 · 단계별 이동
+  let ovO=0,ovZ=1,orb=0,zm=1,drag=null,moved=0;const camT=new THREE.Vector3(0,0,0),FOC=new THREE.Vector3();
+  cv.addEventListener('pointerdown',e=>{moved=0;drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointerup',()=>{drag=null;});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;drag.x=e.clientX;drag.y=e.clientY;moved+=Math.abs(dx);if(moved>3){man=true;box.classList.add('man');ovO-=dx*.006;}});
+  cv.addEventListener('wheel',e=>{e.preventDefault();man=true;box.classList.add('man');ovZ=Math.max(.7,Math.min(3,ovZ*Math.exp(-e.deltaY*.0012)));},{passive:false});
+  function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);const a=w/h,v=Math.max(13.5,18.6/a);cam.left=-v*a;cam.right=v*a;cam.top=v;cam.bottom=-v;cam.updateProjectionMatrix();}
+  OS.size=size;
+  // ── 패널 그림(위성 영상 분석 · 해황 지도 · 교육 화면)
+  function drawPanels(t){
+    let x=P1.x;x.fillStyle='#0f1c3a';x.fillRect(0,0,420,280);for(let i=0;i<14;i++)for(let j=0;j<9;j++){const v=heat(i*1.2-8,j*1.9-8,t);tc.copy(C1).lerp(v<.5?C2:C3,Math.abs(v-.5)*2);x.fillStyle='#'+tc.getHexString();x.fillRect(10+i*28.6,40+j*25,28,24);}
+    x.fillStyle='#ffffff';x.font='700 22px '+F;x.fillText('해황 시각화 · 수온·파고',12,28);
+    x=P2.x;x.fillStyle='#173a5c';x.fillRect(0,0,420,280);x.fillStyle='#2a6a8f';for(let i=0;i<40;i++){x.fillRect((i*53)%400,40+((i*31)%220),18,6);}
+    const n=DEB.filter(d=>d.on>.5).length;DEB.forEach((d,i)=>{const px=20+((d.x+22.5)/14)*370,py=50+((d.z+6.8)/13.6)*210;x.fillStyle='#e9eef3';x.fillRect(px-3,py-3,6,6);if(d.on>.5){x.strokeStyle='#7fe08a';x.lineWidth=2;x.strokeRect(px-10,py-9,20,18);}});
+    x.fillStyle='#ffffff';x.font='700 22px '+F;x.fillText('영상 AI · 해양쓰레기 탐지',12,28);x.fillStyle='#7fe08a';x.font='700 18px '+F;x.fillText(`탐지 ${n} · 피복도 ${(n*.7).toFixed(1)}%`,240,270);
+    P1.t.needsUpdate=true;P2.t.needsUpdate=true;
+    x=SCR.x;x.fillStyle='#ffffff';x.fillRect(0,0,640,360);x.fillStyle='#1f2d4d';x.font='800 30px '+F;x.fillText('해양 공공데이터 AX 실습',24,46);
+    x.drawImage(P1.c,24,70,290,193);x.drawImage(P2.c,330,70,290,193);x.fillStyle='#2f6fb8';x.font='700 22px '+F;x.fillText('자료 수집 → AI 분석 → 에이전트로 보고서 자동 작성',24,300);
+    x.fillStyle='#5a6a88';x.font='500 18px '+F;x.fillText(`보고서 ${Math.min(14,stackN)}건 생성(연출)`,24,336);SCR.t.needsUpdate=true;}
+  // ── 움직임
+  let raf=0,last=0,t0=0,stackN=0,pt0=0,agI=0,agT=0;const tmp=new THREE.Vector3();
+  function frame(now){if(!OS.on){raf=0;return;}raf=requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;const t=(now-t0)/1000;
+    // 바다 물결·색
+    for(let i=0;i<SP.count;i++){const x=SP.getX(i)-15.5,z=SP.getZ(i);SP.setY(i,SY[i]+Math.sin(x*.5+t*1.2)*.08+Math.cos(z*.6+t)*.07);const v=heat(x,z,t);tc.copy(v<.5?C1:C2).lerp(v<.5?C2:(v<.75?C3:C4),v<.5?v*2:(v<.75?(v-.5)*4:(v-.75)*4));col[i*3]=tc.r;col[i*3+1]=tc.g;col[i*3+2]=tc.b;}
+    SP.needsUpdate=true;SEA.attributes.color.needsUpdate=true;SEA.computeVertexNormals();
+    // 위성: 바다 위를 가로질러 반복
+    const su=(t*.06)%1;SAT.position.set(-23+su*15,6.5,-2+Math.sin(su*6.3)*1.5);SAT.rotation.y=.3;satL.position.set(SAT.position.x,SAT.position.y+1.4,SAT.position.z);satCone.material.opacity=.1+Math.sin(t*3)*.04;
+    // 드론: 줄 따라 왕복 촬영
+    const du=(t*.045)%1,row=Math.floor(du*5),fr=du*5-row,dx=-22.5+(row%2?1-fr:fr)*14,dz=-6+row*3;DR.position.set(dx,3.6+Math.sin(t*2)*.1,dz);PROPS.forEach(p=>p.rotation.y+=dt*30);drL.position.set(dx,4.6,dz);
+    DEB.forEach(d=>{const near=Math.hypot(d.x-dx,d.z-dz)<1.6||Math.hypot(d.x-SAT.position.x,d.z-SAT.position.z)<2.1;if(near)d.on=1;d.m.material.opacity=Math.min(1,d.on);if(su<.02&&du<.02)d.on=0;d.g.position.y=.18+Math.sin(t*1.5+d.x)*.06;});
+    if(du<.01)DEB.forEach(d=>d.on=0);
+    // 서버 불빛
+    LED.forEach((m,i)=>{m.material.color.set(Math.sin(t*6+i*1.7)>.2?'#5fe0f5':'#1d3550');});
+    // 자료 흐름
+    FLOW.forEach(f=>{f.u=(f.u+dt*.22)%1;f.cu.getPoint(f.u,tmp);f.m.position.copy(tmp);f.m.scale.setScalar(.7+Math.sin(f.u*Math.PI)*.6);});
+    // 에이전트: 문서가 차례로 넘어감 → 보고서 더미
+    agT+=dt;AG.forEach((a,i)=>{a.head.position.y=1.62+(i===agI?Math.abs(Math.sin(t*6))*.12:0);a.ring.scale.setScalar(i===agI?1+Math.sin(t*8)*.08:1);});
+    const seg=1.1;if(agT>seg){agT=0;agI=(agI+1)%5;if(agI===0){stackN++;if(stackN>13){stackN=0;}SHEETS.forEach((s,j)=>{s.visible=j<stackN;s.position.set(STK.x,.32+j*.05,STK.z);s.rotation.y=(j%3-1)*.05;});}}
+    const f=FLY[0];const from=agI<4?AG[agI]:AG[3],to=agI<3?AG[agI+1]:{x:STK.x,z:STK.z};if(agI===0){f.visible=true;tmp.set(7.6,1.4,-6.6).lerp(new THREE.Vector3(AG[0].x,1.4,AG[0].z),agT/seg);f.position.copy(tmp);}
+    else{f.visible=true;const u=agT/seg;f.position.set(from.x+(to.x-from.x)*u,1.3+Math.sin(u*Math.PI)*1.2,from.z+(to.z-from.z)*u);f.rotation.y=u*2;}
+    // 교육장: 수강생 고개·노트북 불빛
+    ST.forEach((s,i)=>{s.h.position.y=1.63+Math.sin(t*2+i)*.03;});LAP.forEach((s,i)=>s.material.color.set(Math.sin(t*1.3+i)>-.2?'#7fd3f0':'#bfe9f7'));ins.g.position.x=13.6+Math.sin(t*.5)*1.6;insL.position.x=ins.g.position.x;
+    if(Math.floor(t*4)!==Math.floor((t-dt)*4))drawPanels(t);
+    // 자동 안내: 단계마다 카메라가 옮겨 감
+    if(auto&&!man){autoT+=dt;const k=Math.floor(autoT/6.5)%5,tg=k-1;if(tg!==cur)setStep(tg);}
+    orb+=(ovO-orb)*Math.min(1,dt*6);const z0=cur>=0?1.5:1;zm+=(z0*ovZ-zm)*Math.min(1,dt*2.2);cam.zoom=zm;cam.updateProjectionMatrix();
+    if(cur>=0)FOC.set(ZC[cur][0],0,ZC[cur][1]);else FOC.set(0,1,-.5);camT.lerp(FOC,Math.min(1,dt*2.2));
+    const ang=.2+orb,el=.72;cam.position.set(camT.x+Math.sin(ang)*60*Math.cos(el),camT.y+60*Math.sin(el),camT.z+Math.cos(ang)*60*Math.cos(el));cam.lookAt(camT);
+    R.render(S,cam);}
+  OS.start=()=>{OS.on=true;auto=true;autoT=0;man=false;ovO=0;ovZ=1;box.classList.remove('man');setStep(-1);size();t0=performance.now();last=t0;drawPanels(0);if(!raf)raf=requestAnimationFrame(frame);};
+  addEventListener('resize',()=>{if(OS.on)size();});}
+
+const media=document.getElementById('media');
+info.innerHTML=coHTML(CO1,false);info.classList.add('open');
+media.classList.add('open');buildO5i();requestAnimationFrame(()=>OS.start());
+</script>
+</body>
+</html>
