@@ -159,7 +159,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(160deg
 #info{bottom:clamp(12px,1.6vw,28px)!important}
 #info .x{display:none}
 @media(max-width:900px){#media{left:8px!important;right:8px!important;top:8px!important;bottom:calc(44vh + 16px)!important}#info{left:8px!important;right:8px!important;width:auto!important;top:auto!important;bottom:8px!important;height:44vh!important}}
-#osc{position:relative;width:100%;height:min(100%,72vw);max-height:100%;border-radius:16px;overflow:hidden;pointer-events:auto;background:linear-gradient(#d9ecfa,#f3f9ff 60%);box-shadow:0 16px 44px rgba(15,28,58,.32);display:none}
+#osc{position:relative;width:100%;height:min(100%,72vw);max-height:100%;border-radius:16px;overflow:hidden;pointer-events:auto;background:linear-gradient(#cfe9fb,#eef8ff 55%);box-shadow:0 16px 44px rgba(15,28,58,.32);display:none}
 #media.o5 #ksc{display:none}#media.o5 #osc{display:block}
 #osc canvas.o3{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #osc .ohd{position:absolute;left:16px;top:14px;font:800 clamp(15px,1.1vw,21px)/1.3 "Noto Sans KR",sans-serif;color:#1f2d4d;pointer-events:none}
@@ -218,7 +218,7 @@ function buildO5i(){if(OS.built)return;OS.built=true;
   const box=document.getElementById('osc'),cv=box.querySelector('canvas.o3');
   const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.outputColorSpace=THREE.SRGBColorSpace;
   const S=new THREE.Scene();const cam=new THREE.OrthographicCamera(-1,1,1,-1,.1,500);
-  S.add(new THREE.HemisphereLight('#ffffff','#8fb9d6',1.6));const sun=new THREE.DirectionalLight('#ffffff',1.35);sun.position.set(12,30,14);S.add(sun);
+  S.add(new THREE.HemisphereLight('#ffffff','#bfe0f2',1.9));const sun=new THREE.DirectionalLight('#ffffff',1.4);sun.position.set(12,30,14);S.add(sun);
   const L=(c,o={})=>new THREE.MeshLambertMaterial({color:c,...o});const B=c=>new THREE.MeshBasicMaterial({color:c});
   const mk=(geo,mat,par=S,x=0,y=0,z=0)=>{const m=new THREE.Mesh(geo,typeof mat==='string'?L(mat):mat);m.position.set(x,y,z);par.add(m);return m;};
   const bx=(w,h,d,c,x,y,z,par=S)=>mk(new THREE.BoxGeometry(w,h,d),c,par,x,y+h/2,z);
@@ -235,9 +235,9 @@ function buildO5i(){if(OS.built)return;OS.built=true;
   // ── 1. 바다: 수온·파고를 색으로(해황 시각화), 위성·드론 영상 수집, 해양쓰레기 탐지
   const SEA=new THREE.PlaneGeometry(17,17,34,34);SEA.rotateX(-Math.PI/2);const col=new Float32Array(SEA.attributes.position.count*3);SEA.setAttribute('color',new THREE.BufferAttribute(col,3));
   const sea=mk(SEA,new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true}),S,-15.5,0,0);const SP=SEA.attributes.position,SY=new Float32Array(SP.count);for(let i=0;i<SP.count;i++)SY[i]=SP.getY(i);
-  const C1=new THREE.Color('#2f7fd0'),C2=new THREE.Color('#38c0c8'),C3=new THREE.Color('#f2d35b'),C4=new THREE.Color('#f08a4b'),tc=new THREE.Color();
+  const C1=new THREE.Color('#7ea6d2'),C2=new THREE.Color('#8fd3d8'),C3=new THREE.Color('#f2d37a'),C4=new THREE.Color('#f2a56b'),tc=new THREE.Color();
   const heat=(x,z,t)=>.5+.32*Math.sin(x*.32+t*.25)*Math.cos(z*.28-t*.18)+.18*Math.sin((x-z)*.2+t*.4);
-  bx(17.4,.5,17.4,'#d6dde4',-15.5,-.75,0);
+  bx(17.4,.5,17.4,'#ffffff',-15.5,-.75,0);
   const SAT=new THREE.Group();S.add(SAT);bx(1.1,.9,.9,'#e8ecf1',0,0,0,SAT);for(const s of[-1,1]){const p=bx(1.9,.05,.9,'#2a4f9a',s*1.55,.42,0,SAT);}mk(new THREE.CylinderGeometry(.18,.28,.3,12),'#c9d1db',SAT,0,-.1,0);
   const satCone=(()=>{const g=new THREE.ConeGeometry(2.2,10,20,1,true);g.translate(0,-5,0);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:'#9fe6ff',transparent:true,opacity:.13,depthWrite:false,side:THREE.DoubleSide}));SAT.add(m);return m;})();
   const satL=lab('위성 영상','#2a4f9a','#ffffff',.85);
@@ -249,20 +249,20 @@ function buildO5i(){if(OS.built)return;OS.built=true;
   for(let i=0;i<14;i++){const x=-22.5+rnd()*14,z=-6.8+rnd()*13.6,k=i%3;const g=new THREE.Group();g.position.set(x,.18,z);S.add(g);
     if(k===0)bx(.5,.18,.36,'#fbfbf7',0,-.08,0,g);else if(k===1){const c=mk(new THREE.CylinderGeometry(.12,.12,.5,8),'#a6dcf2',g);c.rotation.z=Math.PI/2;}else{const n=mk(new THREE.TorusKnotGeometry(.24,.05,30,5,2,3),'#3d6b4a',g);n.scale.y=.35;}
     g.rotation.y=rnd()*6.3;const m=new THREE.LineSegments(dbox,new THREE.LineBasicMaterial({color:'#7fe08a',depthTest:false,transparent:true,opacity:0}));m.position.set(x,.3,z);m.renderOrder=15;S.add(m);DEB.push({g,m,x,z,on:0});}
-  const z1L=lab('해양 자료 수집','#1f8a99','#ffffff');z1L.position.set(-15.5,3.2,7.6);
+  const z1L=lab('해양 자료 수집','#3b3a8f','#ffffff');z1L.position.set(-15.5,3.2,7.6);
   grp(M0,10.75,-9);M0=S.children.length;
   // ── 2. 자체 연산 서버 · AI 분석(위성·항공 영상 분석, 해양쓰레기 탐지·피복도, 해황 시각화)
-  bx(9.5,.25,17,'#eef1f4',-2,-.25,0);bx(9.5,.04,.12,'#9aa3ad',-2,0,8.44);
+  bx(9.5,.25,17,'#f7f8fa',-2,-.25,0);bx(9.5,.04,.12,'#9aa3ad',-2,0,8.44);
   /* 작은 서버 한 대(규모는 확인하지 못해 연출) */
   const LED=[];bx(.62,1.15,.95,'#26303f',-5.9,0,2.4);for(let j=0;j<2;j++){const m=bx(.42,.05,.02,new THREE.MeshBasicMaterial({color:'#5fe0f5'}),-5.9,.78+j*.16,2.89);LED.push(m);}
   const srvL=lab('자체 연산 서버','#26303f','#cfe3ff',.85);srvL.position.set(-5.9,2.2,2.4);
   const P1=cvTex(420,280),P2=cvTex(420,280);
   const pan=(T,x,z,ry)=>{const m=mk(new THREE.PlaneGeometry(4.2,2.8),new THREE.MeshBasicMaterial({map:T.t,side:THREE.DoubleSide}),S,x,3.2,z);m.rotation.y=ry;const f=mk(new THREE.PlaneGeometry(4.4,3.0),B('#0f1c3a'),S,x,3.2,z);f.rotation.y=ry;f.position.addScaledVector(new THREE.Vector3(Math.sin(ry),0,Math.cos(ry)),-.02);return m;};
   pan(P1,-3.6,1.2,.35);pan(P2,0.9,1.2,-.25);
-  const z2L=lab('AI 분석 · 영상·해황','#2f6fb8','#ffffff');z2L.position.set(-2,3.2,7.6);
+  const z2L=lab('AI 분석 · 영상·해황','#3b3a8f','#ffffff');z2L.position.set(-2,3.2,7.6);
   grp(M0,10.5,-9);M0=S.children.length;
   // ── 3. AI 에이전트 업무 자동화: 지식 검색 → 분석 → 문서 작성 → 서식 검토 → 보고서·한글 문서
-  bx(8.4,.25,17,'#eef1f4',7.5,-.25,0);
+  bx(8.4,.25,17,'#f7f8fa',7.5,-.25,0);
   const AG=[['지식 검색','#6c5ce7',5.2,-3.8],['분석','#2f9e9a',9.6,-3.4],['문서 작성','#ef7a32',9.8,1.0],['서식 검토','#d9434b',5.4,1.4]].map(([n,c,x,z])=>{const g=new THREE.Group();g.position.set(x,0,z);S.add(g);
     mk(new THREE.CylinderGeometry(.9,.9,.12,6),'#dfe5ec',g,0,.06,0);const body=mk(new THREE.CapsuleGeometry(.36,.5,4,10),'#f7f8fa',g,0,.85,0);const head=mk(new THREE.SphereGeometry(.34,14,10),c,g,0,1.62,0);
     const eye=mk(new THREE.BoxGeometry(.36,.08,.06),B('#ffffff'),g,0,1.66,.31);const ring=mk(new THREE.TorusGeometry(.62,.03,6,30),B(c),g,0,.2,0);ring.rotation.x=Math.PI/2;
@@ -271,10 +271,10 @@ function buildO5i(){if(OS.built)return;OS.built=true;
   const STK={x:7.5,z:5.4};bx(2.2,.3,1.6,'#c8a27a',STK.x,0,STK.z);const stackL=lab('보고서 · 한글 문서','#ffffff','#1f2d4d',.8);stackL.position.set(STK.x,2.6,STK.z);
   const SHEETS=[];const sheetGeo=new THREE.BoxGeometry(.9,.03,1.2);for(let i=0;i<14;i++){const m=mk(sheetGeo,'#ffffff',S);m.visible=false;SHEETS.push(m);}
   const FLY=[];for(let i=0;i<5;i++){const g=new THREE.Group();S.add(g);bx(.8,.02,1.05,'#ffffff',0,0,0,g);for(let j=0;j<4;j++)bx(.6,.021,.06,'#9aa8bc',0,.0,-.35+j*.2,g);g.visible=false;FLY.push(g);}
-  const z3L=lab('에이전트 업무 자동화','#ef7a32','#ffffff');z3L.position.set(7.5,5.4,8.6);
+  const z3L=lab('에이전트 업무 자동화','#3b3a8f','#ffffff');z3L.position.set(7.5,5.4,8.6);
   grp(M0,1.55,9);M0=S.children.length;
   // ── 4. 교육·AX 컨설팅: 화면(앞 단계 결과) 앞 강사, 노트북 실습 수강생, 옆 기관 컨설팅 탁자
-  bx(18.1,.25,17,'#f2e9dc',15.05,-.25,0);bx(18.1,3.4,.25,'#f7f8fa',15.05,0,-8.4);
+  bx(18.1,.25,17,'#fdf3e3',15.05,-.25,0);bx(18.1,3.4,.25,'#f7f8fa',15.05,0,-8.4);
   const SCR=cvTex(640,360);bx(7.6,4.35,.12,'#1f2d4d',17.5,.35,-8.22);const scr=mk(new THREE.PlaneGeometry(7.2,4.05),new THREE.MeshBasicMaterial({map:SCR.t}),S,17.5,2.55,-8.14);
   const person=(x,z,c,sit,ry)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;S.add(g);const hip=sit?.45:.0;
     mk(new THREE.CylinderGeometry(.24,.28,.8,10),c,g,0,hip+(sit?.55:1.15),0);const h=mk(new THREE.SphereGeometry(.22,12,10),'#f1c9a5',g,0,hip+(sit?1.18:1.8),0);
@@ -289,7 +289,7 @@ function buildO5i(){if(OS.built)return;OS.built=true;
   mk(new THREE.CylinderGeometry(1.35,1.35,.08,24),'#ffffff',S,8.1,.74,-2.2);mk(new THREE.CylinderGeometry(.12,.12,.74,8),'#9aa3ad',S,8.1,.37,-2.2);
   [[0,-1.9],[1.9,0],[0,1.9],[-1.9,0]].forEach(([a,b],i)=>{const p=person(8.1+a,-2.2+b,['#2c3e8f','#7a8699','#5a6a88','#ef7a32'][i],true,Math.atan2(a,b));ST.push(p);});
   bx(2.2,1.5,.08,'#ffffff',8.1,.9,-6.6);const cnL=lab('기관 맞춤형 AX 컨설팅','#ffffff','#2c3e8f',.8);cnL.position.set(8.1,3.4,-2.2);
-  const z4L=lab('교육 · AX 컨설팅','#2c3e8f','#ffffff',1.5);z4L.position.set(15.05,5.6,8.6);
+  const z4L=lab('교육 · AX 컨설팅','#3b3a8f','#ffffff',1.5);z4L.position.set(15.05,5.6,8.6);
   const eduL=lab('부산테크노파크 교육 5회 · 연인원 75명','#ffd36b','#1f2d4d',.95);eduL.position.set(17.5,5.6,-8.2);
   grp(M0,-19.25,9);
   // ── 자료 흐름(빛 점): 바다 → 서버 → 에이전트 → 교육장 화면
@@ -360,7 +360,6 @@ function buildO5i(){if(OS.built)return;OS.built=true;
     R.render(S,cam);}
   OS.start=()=>{OS.on=true;auto=true;autoT=0;man=false;ovO=0;ovZ=1;box.classList.remove('man');setStep(-1);size();t0=performance.now();last=t0;drawPanels(0);if(!raf)raf=requestAnimationFrame(frame);};
   addEventListener('resize',()=>{if(OS.on)size();});}
-
 const media=document.getElementById('media');
 info.innerHTML=coHTML(CO1,false);info.classList.add('open');
 media.classList.add('open');buildO5i();requestAnimationFrame(()=>OS.start());
