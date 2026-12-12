@@ -2369,6 +2369,7 @@ def build(samples):
     shutil.copytree(ROOT / "site/suncom", dist / "suncom", dirs_exist_ok=True)
     shutil.copytree(ROOT / "site/eogiyafactory", dist / "eogiyafactory", dirs_exist_ok=True)
     shutil.copytree(ROOT / "site/alchera", dist / "alchera", dirs_exist_ok=True)
+    shutil.copytree(ROOT / "site/megaplan", dist / "megaplan", dirs_exist_ok=True)
     updated_at = datetime.now(timezone.utc)
     payload = {"updated_at": updated_at.isoformat(), "sample": bool(samples),
                **({"kept_from_last": failed} if failed else {}),
