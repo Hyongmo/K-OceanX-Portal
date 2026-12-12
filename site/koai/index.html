@@ -234,18 +234,23 @@ function buildKoai(){if(KS.built)return;KS.built=true;
   for(let i=0;i<30;i++){const k=i%4;const g=debM(k);const m=new THREE.LineSegments(boxGeo,new THREE.LineBasicMaterial({color:'#7fe08a',depthTest:false,transparent:true}));m.renderOrder=15;S.add(m);
     const d={g,k,m,x:-ZX+1+rnd()*(ZX*2-2),z:-ZZ+.8+rnd()*(ZZ*2-1.6),ry:rnd()*6.3,lb:null,st:0,by:null,u:0};
     if(i%5===0){d.lb=lab(`${KIND[k][0]} ${(.86+rnd()*.12).toFixed(2)}`,'rgba(15,28,58,.85)','#7fe08a',.72);}DEB.push(d);}
-  // 수거로봇(형태 연출: 붉은 선체 · 쌍동 부력체 · 앞쪽 래킷 드럼 · 뒤쪽 수거망)
+  // 수거로봇: 견본실 equip.koai 기본형(코아이 One Ocean Week 2026 발표자료 사진 — 빨간 몸체 · 검은 전지함 · 앞 흰 드럼 · 검은 말굽형 부력 띠)
   const bot=(lead)=>{const g=new THREE.Group();S.add(g);
     /* 비율: 코아이 제공 사양 길이 3.84 × 폭 1.36 × 높이 0.93 m (화면 1단위 ≈ 1.2 m) */
-    lib('equip.koai',{kind:'구형'},3.2,g).rotation.y=Math.PI/2; /* 견본실 equip.koai 구형(양옆 부력체 · 앞 롤러 · 노란 수거망), 앞을 +X로 */
+    const pt=lib('equip.koai',{},3.2,g);pt.rotation.y=Math.PI/2; /* 견본실 equip.koai 기본형 그대로(견본실 카드와 같은 모양), 앞을 +X로 */
+    /* 부위 설명 위치: 부품 안의 실제 부위(흰 드럼 · 카메라 · 검은 전지함 · 말굽형 띠)를 찾아 그 자리에 붙임 */
+    g.updateMatrixWorld(true);const AN={},bb=new THREE.Box3(),cc=new THREE.Vector3();
+    pt.traverse(o=>{if(!o.isMesh||!o.material.color)return;const h=o.material.color.getHexString(),ty=o.geometry.type,pr=o.geometry.parameters||{};bb.setFromObject(o);bb.getCenter(cc);
+      if(ty==='CylinderGeometry'&&h==='f2efe8')AN.drum=cc.toArray();
+      else if(ty==='BoxGeometry'&&h==='26303f'&&!AN.cam)AN.cam=[cc.x,bb.max.y,cc.z];
+      else if(ty==='BoxGeometry'&&h==='1d1f24'&&pr.width>1)AN.box=[cc.x,bb.max.y-.05,cc.z];
+      else if(ty==='ExtrudeGeometry'&&h==='1d1f24')AN.ring=[bb.min.x+.25,cc.y,bb.max.z-.05];});
     const drum=new THREE.Group(),bag=new THREE.Group();g.add(drum,bag);
-    const camB=bx(.24,.12,.28,'#ffffff',-.25,.56,0,g);
-    const led=mk(new THREE.SphereGeometry(.06,8,6),new THREE.MeshBasicMaterial({color:lead?'#5fe0f5':'#ffffff'}),g,.15,.6,0);
     const cone=(()=>{const geo=new THREE.ConeGeometry(1.25,2.6,16,1,true);geo.translate(0,-1.3,0);geo.rotateZ(Math.PI/2+.32);const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:'#7ff0c8',transparent:true,opacity:.16,depthWrite:false,side:THREE.DoubleSide}));m.position.set(-.13,.62,0);g.add(m);return m;})();
     let ring=null;if(lead){ring=mk(new THREE.RingGeometry(1.75,1.92,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#5fe0f5',transparent:true,opacity:.75,depthWrite:false}),g,0,.32,0);}
     const L2=lab(lead?'리더 로봇':'팔로워 로봇',lead?'#2f9e9a':'#ffffff',lead?'#ffffff':'#1f2d4d',.8);
-    return {g,drum,bag,cone,ring,L:L2,load:0,hd:0,lead,pos:new THREE.Vector3()};};
-  const BOTS=[bot(true),bot(false),bot(false)];BOTS.forEach(b=>{b.op=1;b.mats=[];b.g.traverse(o=>{if(o.isMesh&&o!==b.cone&&o!==b.ring){o.material.transparent=true;b.mats.push(o.material);}});});const OFF=[[0,0],[-2.3,-2.1],[-2.3,2.1]];
+    return {g,drum,bag,cone,ring,L:L2,load:0,hd:0,lead,pos:new THREE.Vector3(),AN};};
+  const BOTS=[bot(true),bot(false),bot(false)];BOTS.forEach(b=>{b.op=1;b.mats=[];b.g.traverse(o=>{if(o.isMesh&&o!==b.cone&&o!==b.ring){o.material=o.material.clone();o.material.transparent=true;b.mats.push(o.material);}});});const OFF=[[0,0],[-2.3,-2.1],[-2.3,2.1]];
   // 항적 거품
   const FO=[];for(let i=0;i<42;i++){const m=mk(new THREE.RingGeometry(.3,.42,18).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:0,depthWrite:false}),S);m.visible=false;FO.push({m,a:9});}
   let foI=0,foT=0;
@@ -265,11 +270,11 @@ function buildKoai(){if(KS.built)return;KS.built=true;
   // ── 로봇 상세(누르면 확대): AI 시점 · 부위 설명 · 정보 카드
   const aiBox=box.querySelector('.kai'),aiC=aiBox.querySelector('canvas'),ax=aiC.getContext('2d'),kinfo=box.querySelector('.kinfo'),kpart=box.querySelector('.kparts'),ksvg=kpart.querySelector('svg');
   const aiCam=new THREE.PerspectiveCamera(58,1.6,.1,90);DEB.forEach((d,i)=>{d.sc=(.84+((i*37)%13)/100).toFixed(2);});
-  const PARTS=[['래킷 드럼 · 오염물 수거',[1.6,.18,0],[90,40]],['수거망',[-1.1,.6,0],[-80,-50]],['카메라 · 온디바이스 AI',[-.25,.66,0],[40,-78]],['부력체',[.2,.1,.45],[-130,-6]],['리더 표시',[-.6,.32,1.75],[-30,96],true]];
+  const PARTS=[['래킷 드럼 · 오염물 수거','drum',[90,40]],['카메라 · 온디바이스 AI','cam',[40,-78]],['전지 · 전장함','box',[-60,-84]],['말굽형 부력 띠','ring',[-130,-6]],['리더 표시',[-.6,.32,1.75],[-30,96],true]];
   kpart.insertAdjacentHTML('beforeend',PARTS.map(p=>`<span>${p[0]}</span>`).join(''));const pl=[...kpart.querySelectorAll('span')];
   const pv=new THREE.Vector3();const scr=v=>{v.project(cam);return[(v.x+1)/2*box.clientWidth,(1-v.y)/2*box.clientHeight];};
   function partsDraw(){const b=BOTS[FX];kpart.style.opacity=Math.min(1,(zm-1.6)/1);let s='';
-    PARTS.forEach((p,i)=>{const on=!p[3]||b.lead;pl[i].style.display=on?'':'none';if(!on)return;b.g.localToWorld(pv.set(...p[1]));const[x,y]=scr(pv);const lx=x+p[2][0],ly=y+p[2][1];
+    PARTS.forEach((p,i)=>{const on=!p[3]||b.lead;pl[i].style.display=on?'':'none';if(!on)return;b.g.localToWorld(pv.set(...(typeof p[1]==='string'?(b.AN[p[1]]||[0,.4,0]):p[1])));const[x,y]=scr(pv);const lx=x+p[2][0],ly=y+p[2][1];
       pl[i].style.left=lx+'px';pl[i].style.top=ly+'px';pl[i].style.transform=`translate(${p[2][0]<0?'-100%':'0'},-50%)`;s+=`<line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}"/><circle cx="${x}" cy="${y}" r="4"/>`;});
     ksvg.innerHTML=s;}
   const hideAI=[];S.traverse(o=>{if(o.isSprite)hideAI.push(o);});const SPR=hideAI.slice();DEB.forEach(d=>hideAI.push(d.m));SIG.forEach(l=>hideAI.push(l));BOTS.forEach(b=>{hideAI.push(b.cone);if(b.ring)hideAI.push(b.ring);});

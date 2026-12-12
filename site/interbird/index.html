@@ -288,7 +288,7 @@ function buildIb(){if(IS.built)return;IS.built=true;
   // 전 세계 이용자 접속(빛 점이 사방에서 모여듦)
   const VIS=[];for(let i=0;i<40;i++){const m=mk(new THREE.SphereGeometry(.09,6,5),B(['#ffd36b','#7fd3f0','#ff9e6b','#b7f07f'][i%4]),S);VIS.push({m,u:Math.random(),a:Math.random()*6.3,r:5+Math.random()*2.5});}
   const dsL=lab('ALLDATASHEET · 반도체 데이터시트 제공 세계 1위','#e03a3a','#ffffff',.9);dsL.position.set(CX,4.6,CZ);
-  const visL=lab('월 방문자 1,700만+ · 데이터시트 5,000만+ · 12개 언어 (2023.03 기준)','#ffffff','#e03a3a',.62);visL.position.set(6,1.2,-3.7);
+  const visL=lab('데이터시트 5,000만+ · 월 검색 1,200만+ · 월 방문 860만+ · 16개 언어 (2025.03 기준)','#ffffff','#e03a3a',.62);visL.position.set(6,1.2,-3.7);
   const z4L=lab('ALLDATASHEET','#e03a3a','#ffffff',1.35);z4L.position.set(6,2.6,-3.4);
   // ── 북프라이스: 도서 가격비교 (작게)
   const BKX=9.4,BKZ=2.4;const BK=['#c0392b','#2f6fb8','#6fa82e','#ef7a32','#6c5ce7','#1f8a99'];BK.forEach((c,i)=>{const b=bx(1.5,.3,1.05,c,BKX,i*.3,BKZ);b.rotation.y=(i%3-1)*.12;bx(1.52,.26,.98,'#f7f3ea',BKX+.02,i*.3+.02,BKZ).rotation.y=(i%3-1)*.12;});
@@ -341,7 +341,7 @@ function buildIb(){if(IS.built)return;IS.built=true;
   const STEPS=[['SW 로봇 수집',['독자 기술로 만든 소프트웨어 로봇이 전 세계 웹사이트를 정해진 주기로 방문','새로 나온 자료와 바뀐 자료를 찾아 자동으로 내려받기']],
     ['빅데이터 가공',['내려받은 문서에서 필요한 항목 추출 · 겹치는 자료 합치기 · 단위와 표기 맞추기','사용자가 필요한 정보를 쉽고 빠르게 찾도록 색인']],
     ['바다타임',['전국 해안 1,500곳 넘는 지점의 물때(서해 585 · 남해 801 · 동해 98 · 제주 102), 바다갈라짐 14곳','바다 날씨 · 수온 · 특보와 태풍 · 실시간 바다영상 · 일출과 일몰 · 낚시 포인트','낚시 · 선박 운항안전 · 해경 등에서 활용 · 월 사용자 80만+ · 페이지 뷰 1,500만+ · 앱 설치 115만+ (2023.06 기준)']],
-    ['ALLDATASHEET',['반도체 데이터시트 제공 세계 1위 · 부품 번호로 여러 제조사의 데이터시트 검색','월 방문자 1,700만+ · 데이터시트 5,000만+ · 12개 언어 지원 (2023.03 기준)']],
+    ['ALLDATASHEET',['반도체 데이터시트 제공 세계 1위 · 부품 번호로 여러 제조사의 데이터시트 검색','데이터시트 5,000만+ · 매달 6만+ 갱신 · 월 검색 1,200만+ · 월 방문 860만+ · 16개 언어 (2025.03 기준)']],
     ['북프라이스',['도서 가격비교 플랫폼 · 일반·중고도서·e북 최대 8개 서점 비교','중고도서 품질별 매입가 · 바코드 검색']]];
   const hud=box.querySelector('.ohud');const bt=i=>`<button type="button" data-i="${i}">${STEPS[i][0]}</button>`;hud.innerHTML=`${bt(0)}<b>→</b>${bt(1)}<b>→</b><span class="grp"><em>서비스 3가지 동시 운영</em>${bt(2)}${bt(3)}${bt(4)}</span>`;const chips=[...hud.querySelectorAll('button')];
   const card=box.querySelector('.ocard');
@@ -501,7 +501,7 @@ PG.forEach((m,i)=>{const a=T*.5+i*.9;m.position.set(GX+Math.cos(a)*2.7,3.0+Math.
     BOT.forEach((b,i)=>{b.u=(b.u+dt*.09)%1;const u=b.u,go=u<.5,s=go?u*2:(1-u)*2;const ax=GX+Math.cos(i*1.25)*2.1,az=GZ+Math.sin(i*1.25)*2.1,ex=BXc,ez=BZ0+.4;tmp.set(ax+(ex-ax)*s,1.5+Math.sin(s*Math.PI)*2.0,az+(ez-az)*s);b.g.position.copy(tmp);b.g.rotation.y=Math.atan2(go?ex-ax:ax-ex,go?ez-az:az-ez);b.cube.visible=go&&s>.05;if(i===0)botL.position.set(tmp.x,tmp.y+1.6,tmp.z);});
     // 가공 띠 → 세 갈래
     beam.material.opacity=.18+.14*Math.sin(T*8);CUBES.forEach(c=>{c.u=(c.u+dt*.1)%1;const z=BZ0+.2+(BZ1+1.8-BZ0)*c.u,bn=BINS[c.k];let x=BXc,y=.83,zz=z;if(z>BZ1){const q=Math.min(1,(z-BZ1)/1.8);x=BXc+(bn.x-BXc)*q;zz=BZ1+(bn.z-BZ1)*q;y=.83+Math.sin(q*Math.PI)*.8;}c.m.position.set(x,y,zz);c.m.material.color.set(bn.c);c.m.visible=z>BZ1;});
-    // ALLDATASHEET: 칩 둘레 12개 언어 데이터시트, 사방에서 모여드는 이용자
+    // ALLDATASHEET: 칩 둘레 여러 언어 데이터시트, 사방에서 모여드는 이용자
     chip.rotation.y=Math.sin(T*.4)*.15;DS.forEach((m,i)=>{const a=T*.3+i*(2*Math.PI/12);m.position.set(CX+Math.cos(a)*3.2,1.9+Math.sin(T+i)*.25,CZ+Math.sin(a)*3.2);m.lookAt(cam.position);});
     VIS.forEach(v=>{v.u+=dt*.22;if(v.u>1){v.u=0;v.a=Math.random()*6.3;v.r=5+Math.random()*2.5;}const k=v.u*v.u;v.m.position.set(CX+Math.cos(v.a)*v.r*(1-k),.9+Math.sin(v.u*Math.PI)*2.4,CZ+Math.sin(v.a)*v.r*(1-k)*.8);v.m.visible=Math.abs(v.m.position.x-6)<7.4&&v.m.position.z>-15.9&&v.m.position.z<-3.2;});
     ph.position.y=2.6+Math.sin(T*1.5)*.1;scan.position.z=Math.sin(T*3)*.4;scan.rotation.x=Math.PI/2;
