@@ -4270,10 +4270,11 @@ function buildO5i(){if(OS.built)return;OS.built=true;
   // ── 2. 자체 연산 서버 · AI 분석(위성·항공 영상 분석, 해양쓰레기 탐지·피복도, 해황 시각화)
   bx(9.5,.25,17,'#f7f8fa',-2,-.25,0);bx(9.5,.04,.12,'#9aa3ad',-2,0,8.44);
   /* 작은 서버 한 대(규모는 확인하지 못해 연출) */
-  const LED=[0,1].map(()=>({material:{color:{set(){}}}}));lib('equip.miniServer',{},1.3,S,'h').position.set(-5.9,0,2.4); /* 견본실 equip.miniServer(24U 랙 · 표시등) */
-  const srvL=lab('자체 연산 서버','#26303f','#cfe3ff',.85);srvL.position.set(-5.9,2.2,2.4);
+  const LED=[0,1].map(()=>({material:{color:{set(){}}}}));lib('equip.miniServer',{},2.2,S,'h').position.set(-5.9,0,2.4); /* 견본실 equip.miniServer(24U 랙 · 표시등) */
+  const srvL=lab('자체 연산 서버','#26303f','#cfe3ff',.85);srvL.position.set(-5.9,3.1,2.4);
   const P1=cvTex(420,280),P2=cvTex(420,280);
-  const pan=(T,x,z,ry)=>{const m=mk(new THREE.PlaneGeometry(4.2,2.8),new THREE.MeshBasicMaterial({map:T.t,side:THREE.DoubleSide}),S,x,3.2,z);m.rotation.y=ry;const f=mk(new THREE.PlaneGeometry(4.4,3.0),B('#0f1c3a'),S,x,3.2,z);f.rotation.y=ry;f.position.addScaledVector(new THREE.Vector3(Math.sin(ry),0,Math.cos(ry)),-.02);return m;};
+  /* 분석 화면: 견본실 info.displayStand(받침 다리가 있는 큰 화면)에 장면이 그림을 넣음 — 공중에 뜬 판 대신 */
+  const pan=(T,x,z,ry)=>{const d=lib('info.displayStand',{w:4.2,h:2.8,leg:1.8},4.36);d.position.set(x,0,z);d.rotation.y=ry;d.children[0].userData.screen.material=new THREE.MeshBasicMaterial({map:T.t});return d;};
   pan(P1,-3.6,1.2,.35);pan(P2,0.9,1.2,-.25);
   const z2L=lab('AI 분석 · 영상·해황','#3b3a8f','#ffffff');z2L.position.set(-2,3.2,7.6);
   const G2=grp(M0,10.5,-9);M0=S.children.length;
@@ -4317,7 +4318,7 @@ function buildO5i(){if(OS.built)return;OS.built=true;
   const G3=grp(M0,1.55,9);M0=S.children.length;
   // ── 4. 교육·AX 컨설팅: 화면(앞 단계 결과) 앞 강사, 노트북 실습 수강생, 옆 기관 컨설팅 탁자
   bx(18.1,.25,17,'#fdf3e3',15.05,-.25,0);bx(18.1,3.4,.25,'#f7f8fa',15.05,0,-8.4);
-  const SCR=cvTex(640,360);bx(7.6,4.35,.12,'#1f2d4d',17.5,.35,-8.22);const scr=mk(new THREE.PlaneGeometry(7.2,4.05),new THREE.MeshBasicMaterial({map:SCR.t}),S,17.5,2.55,-8.14);
+  const SCR=cvTex(640,360);const scrD=lib('info.displayStand',{w:7.2,h:4.05,leg:.5},7.36);scrD.position.set(17.5,0,-8.05);scrD.children[0].userData.screen.material=new THREE.MeshBasicMaterial({map:SCR.t}); /* 견본실 info.displayStand — 벽 앞 강의 화면 */
   /* 교육장 가구는 견본실 낱개 사무 부품(18차)을 사람과 같은 비율(키 1.7m → 1.85칸, 1m = 1.09칸)로 놓음 */
   const KO=1.85/1.7;const LKO=(id,o,x,y,z,ry=0,par=S)=>{const q=OCEAN.part(id,o);q.scale.multiplyScalar(KO);q.position.set(x,y,z);q.rotation.y=ry;par.add(q);LIBP.push(q);return q;};
   const person=(x,z,c,sit,ry,chair=true)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;S.add(g);if(sit&&chair)LKO('office.taskChair',{},0,0,0,Math.PI,g); /* 견본실 업무 의자 */const p=libPerson(sit?{color:c,pose:'sit',seat:.47}:{color:c},1.85,g);p.rotation.y=Math.PI;return{g,h:new THREE.Object3D()};}; /* 견본실 person(팔 있음) — 부품 앞(+Z)을 장면 앞(-Z, 책상·화면 쪽)으로 돌림 */
@@ -4506,9 +4507,12 @@ function buildO5i(){if(OS.built)return;OS.built=true;
     if(Math.floor(t*4)!==Math.floor((t-dt)*4))drawPanels(t);
     // 자동 안내: 단계마다 카메라가 옮겨 감
     if(auto&&!man){autoT+=dt;const sum=DUR.reduce((a,b)=>a+b,0);let r=autoT%sum,k=0;while(r>=DUR[k]){r-=DUR[k];k++;}const tg=k-1;if(tg!==cur)setStep(tg);}
-    orb+=(ovO-orb)*Math.min(1,dt*6);const z0=cur>=0?1.5:1;zm+=(z0*ovZ-zm)*Math.min(1,dt*2.2);cam.zoom=zm;cam.updateProjectionMatrix();
-    if(cur>=0)FOC.set(ZC[cur][0],0,ZC[cur][1]);else FOC.set(0,1,-.5);camT.lerp(FOC,Math.min(1,dt*2.2));
-    const ang=.2+orb,el=.72;cam.position.set(camT.x+Math.sin(ang)*60*Math.cos(el),camT.y+60*Math.sin(el),camT.z+Math.cos(ang)*60*Math.cos(el));cam.lookAt(camT);
+    orb+=(ovO-orb)*Math.min(1,dt*6);const z0=cur>=0?[1.35,1.45,1.45,1.3][cur]:1;zm+=(z0*ovZ-zm)*Math.min(1,dt*2.2);cam.zoom=zm;cam.updateProjectionMatrix();
+    const ang=.2+orb,el=.72;
+    if(cur>=0){FOC.set(ZC[cur][0],0,ZC[cur][1]); /* 큰 시연 화면이 오른쪽 아래를 덮으므로 보는 곳을 화면 왼쪽 · 조금 위로 */
+      const rx=.3*cam.right/zm,uy=-.06*cam.top/zm/Math.sin(el);FOC.x+=rx*Math.cos(ang)-uy*Math.sin(ang);FOC.z+=-rx*Math.sin(ang)-uy*Math.cos(ang);}
+    else FOC.set(0,1,-.5);camT.lerp(FOC,Math.min(1,dt*2.2));
+    {const k=Math.min(1,1.1/Math.max(zm,1e-3));S.traverse(o=>{if(!o.isSprite||o.userData.noScale)return;o.userData.s0=o.userData.s0||o.scale.clone();o.scale.set(o.userData.s0.x*k,o.userData.s0.y*k,1);});} /* 확대할수록 이름표는 작게 */cam.position.set(camT.x+Math.sin(ang)*60*Math.cos(el),camT.y+60*Math.sin(el),camT.z+Math.cos(ang)*60*Math.cos(el));cam.lookAt(camT);
     ZP.tick();R.render(S,cam);}
   OS.start=()=>{fitDM();OS.on=true;auto=true;autoT=0;man=false;ovO=0;ovZ=1;box.classList.remove('man');setStep(-1);size();t0=performance.now()*SCENE_SPEED;last=t0;drawPanels(0);if(!raf)raf=requestAnimationFrame(frame);};
   addEventListener('resize',()=>{if(OS.on)size();});}
@@ -7014,7 +7018,9 @@ function buildEf(){if(ES.built)return;ES.built=true;
   // ── ① 보세 입고장: 통관 전 AQB 이동형 수조를 그대로 반입
   const BF=bx(4,.12,7.2,'#8197b2',-10.2,.1,-2.7);
   const aqb=(par,x,z,s=1)=>LKK('equip.aqbTank',{},x,0,z,0,K*s,par); /* 견본실 equip.aqbTank(AQB 이동형 수조) */
-  const AQB0=[];[[-11.4,-5.8],[-9.6,-5.8],[-11.4,-4.5],[-9.6,-4.5],[-11.4,-1.0],[-9.6,-1.0],[-11.4,.3],[-9.6,.3]].forEach(([x,z])=>AQB0.push(aqb(S,x,z))); /* 가운데(z -2.6)는 움직이는 AQB가 지나는 통로로 비움 */
+  /* 보세 입고장 대기 줄: 통로(z -2.6) 위 · 아래 두 줄, 줄마다 4자리. 앞자리(통로 쪽 · 공정 쪽)부터 하나씩 출발하고 나머지가 한 칸씩 당겨짐 */
+  const LANES=[[[-9.6,-4.5],[-9.6,-5.8],[-11.4,-5.8],[-11.4,-4.5]],[[-9.6,-1.0],[-9.6,.3],[-11.4,.3],[-11.4,-1.0]]];
+  const AQB0=LANES.map(L=>L.map(([x,z])=>aqb(S,x,z))); /* 줄마다 대기 수조 4개(위치는 움직임에서 정함) */
   const bondL=lab('보세 입고장','#ffffff','#1f2d4d',.62);bondL.position.set(-10.2,2.3,-3.2);
   const rf=lib('vehicle.reefer',{},6.2);rf.position.set(-17.2,.1,-2.6);rf.rotation.y=-Math.PI/2; /* 견본실 vehicle.reefer(냉동탑차) — 산지에서 AQB를 싣고 들어옴 */
   // ── ② 수조 보관장: 어종별 독립 순환 수조 9면
@@ -7044,10 +7050,29 @@ function buildEf(){if(ES.built)return;ES.built=true;
   const desk=lib('office.workDesk',{},1.6);desk.position.set(-10.6,.24,3.6);desk.rotation.y=Math.PI;
   const ctrlL=lab('관제센터','#3b3a8f','#ffffff',.62);ctrlL.position.set(-10.6,3.0,4.4);
   // ── AQB 이동형 수조가 공정을 따라 이동(옮겨 담지 않음)
-  const PATH=new THREE.CurvePath();const V=(x,z)=>P(x,.12,z);
-  [[V(-13.6,-2.6),V(.4,-2.6)],[V(.4,-2.6),V(.4,-3.6)],[V(.4,-3.6),V(.6,-3.6)],[V(.6,-3.6),V(.6,1.0)],[V(.6,1.0),V(6.8,1.0)],[V(6.8,1.0),V(6.8,-3.4)],[V(6.8,-3.4),V(9.2,-3.4)]].forEach(([a,b])=>PATH.add(new THREE.LineCurve3(a,b)));
-  const flowL=new THREE.Line(new THREE.BufferGeometry().setFromPoints(PATH.getSpacedPoints(120)),new THREE.LineDashedMaterial({color:'#1b6fd4',dashSize:.35,gapSize:.25,transparent:true,opacity:.6}));flowL.computeLineDistances();flowL.position.y=.05;S.add(flowL);
-  const MOV=[0,.33,.66].map(o=>({g:aqb(S,0,0,.8),o}));
+  /* 흐름: 차량 → 보세 입고장에서 대기 → 앞 수조 하나씩 출발 → 수조 보관장(머묾) → 검역 시행장(멈춰 검사) → 피패킹 라인(머묾) → 출하 차량 */
+  const QR_=8,TRV=2.2; /* 출발 간격(초, 두 줄이 번갈아) · 이동 속도 */
+  const TRIP=Fz=>[[-9.6,Fz,0],[-9.6,-2.6,0],[-3.4,-2.6,2.5],[.6,-2.6,0],[.6,-1.6,0],[3.6,-1.6,0],[3.6,-3.4,3],[3.6,-1.6,0],[3.6,1.0,2.5],[7.4,1.0,0],[7.4,-1.8,0],[8.6,-1.8,0]];
+  const tripAt=(pts,age)=>{let t=age;for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1])/TRV;if(t<=a[2])return[a[0],a[1],i];t-=a[2];if(t<=L){const u=t/L;return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,i];}t-=L;}return null;};
+  const TRIPS=LANES.map(L=>TRIP(L[0][1]));
+  const TDUR=TRIPS[0].reduce((s,a,i,arr)=>s+a[2]+(i<arr.length-1?Math.hypot(arr[i+1][0]-a[0],arr[i+1][1]-a[1])/TRV:0),0);
+  { const V=(x,z)=>P(x,.06,z);const pts=[V(-13.6,-2.6),V(-11.4,-2.6),...TRIPS[0].slice(1).map(([x,z])=>V(x,z))];
+    const flowL=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineDashedMaterial({color:'#1b6fd4',dashSize:.35,gapSize:.25,transparent:true,opacity:.6}));flowL.computeLineDistances();S.add(flowL); }
+  const MOV=[0,1,2,3].map(()=>({g:aqb(S,0,0,.9)})); /* 공정을 지나는 수조(동시에 최대 넷) */
+  const ARR=[0,1].map(()=>aqb(S,-13.6,-2.6)); /* 줄마다 차량에서 내려 맨 뒷자리로 들어오는 수조 */
+  const smq=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);};
+  function aqbFlow(T){
+    LANES.forEach((L,li)=>{const tt=T-li*QR_,P2=2*QR_,c=Math.floor(tt/P2),tau=tt-c*P2;
+      const s=smq((tau-.6)/1.4);for(let i=0;i<3;i++){const a=L[i+1],b=L[i];AQB0[li][i].position.set(a[0]+(b[0]-a[0])*s,.1,a[1]+(b[1]-a[1])*s);AQB0[li][i].visible=true;}
+      const q=AQB0[li][3],A=ARR[li],tail=L[3];
+      if(tau<2){q.visible=false;A.visible=false;}
+      else if(tau<5){q.visible=false;A.visible=true;const u=(tau-2)/3,pts=[[-13.6,-2.6],[tail[0],-2.6],[tail[0],tail[1]]];const k=u<.65?u/.65:1,k2=u<.65?0:(u-.65)/.35;
+        A.position.set(pts[0][0]+(pts[1][0]-pts[0][0])*smq(k),.1,-2.6+(tail[1]+2.6)*smq(k2));}
+      else{A.visible=false;q.visible=true;q.position.set(tail[0],.1,tail[1]);}});
+    /* 출발한 수조: 출발 순서 n(두 줄이 번갈아, QR_초마다 하나) */
+    const n0=Math.floor(T/QR_);MOV.forEach((m,j)=>{const n=n0-j,age=T-n*QR_,li=((n%2)+2)%2;const p=n>=0&&age<TDUR?tripAt(TRIPS[li],age):null;
+      m.g.visible=!!p;if(p){m.g.position.set(p[0],.1,p[1]);m.seg=p[2];}});
+  }
   const aqbL=lab('AQB 이동형 수조 · QUA-ID','#2f86c9','#ffffff',.5);
   // ── 로드맵 1: 내부 로보틱스(이송 로봇 · 로봇 패킹 암)
   const RB=new THREE.Group();S.add(RB);
@@ -7206,7 +7231,7 @@ function buildEf(){if(ES.built)return;ES.built=true;
   const ZP=zonePick(box,cv,cam,S);
   ZP.add('관제센터','센터 운영의 기준점',['전 수조의 수온 · 용존산소 · 이상 징후를 실시간 감시','검역 미완료 · 통관 미승인 로트의 반출 차단','폐사 데이터 축적으로 어종별 생존 조건 표준화','축적한 제어 로직은 등록 특허로 보호'],[CRm,scr,scr2,desk,ctrlL],{m:[['15% → 5%','폐사율'],['4건','등록 특허']]});
   ZP.add('보세 입고장','통관 전 반입 구역',['수입 통관이 끝나기 전에 보세 상태로 반입','통관 대기 중 바로 수조에 넣어 폐사 억제','관세 납부 시점을 출고 시점으로 이연'],[BF,rf,bondL]);
-  ZP.add('AQB 이동형 수조','콜드체인의 최소 단위',['산지에서 투입한 그대로 보관 · 배송 · 수출까지 옮겨 담지 않음','QUA-ID로 수질 · 위치 · 어종 · 중량 · 이동 이력을 연속 기록','저온수송차량에 그대로 실려 활어차를 대체','한국수산물무역협회 보관 지원사업으로 업계 보급 추진'],[AQB0,MOV.map(m=>m.g),aqbL],{m:[['1세트','수조 + 여과조']]});
+  ZP.add('AQB 이동형 수조','콜드체인의 최소 단위',['산지에서 투입한 그대로 보관 · 배송 · 수출까지 옮겨 담지 않음','QUA-ID로 수질 · 위치 · 어종 · 중량 · 이동 이력을 연속 기록','저온수송차량에 그대로 실려 활어차를 대체','한국수산물무역협회 보관 지원사업으로 업계 보급 추진'],[AQB0.flat(),ARR,MOV.map(m=>m.g),aqbL],{m:[['1세트','수조 + 여과조']]});
   ZP.add('수조 보관장','어종별 독립 순환',['킹크랩 · 대게 · 랍스터 · 전복 · 가리비 등 어종마다 분리된 순환 수조','어종별 적정 수온을 수조 단위로 개별 제어','보관 기간을 확보해 시세 하락기 출하 조절','위탁 물량 수조 임대도 같은 설비에서 수용'],[TP.slice(0,9),TK.map(k=>k.lb),tankL],{m:[['9종','취급 어종']]});
   ZP.add('검역 시행장','센터 안 검역 완결',['지정 검역 시행장을 센터 안에 보유','검역을 받으려 외부로 이동하지 않음','환적 횟수가 줄어드는 만큼 생존율이 올라감'],[QR,TP.slice(9),insp,quarL,QLOCK]);
   ZP.add('피패킹 라인','수출 포장 자체 수행',['수출 규격 활어 포장을 직접 처리','외주에 지급하던 패킹 수수료를 내재화','타사 물량을 받아 포장만 대행하는 수익원'],[conv,FOAM,W1,W2,WAIT,packL]);
@@ -7248,8 +7273,8 @@ function buildEf(){if(ES.built)return;ES.built=true;
     WTR.forEach((w,i)=>{w.material.color.setHSL(.55,.75,.42+.05*Math.sin(T*1.2+i));});
     TK.forEach(k=>{k.lb.visible=cur===1;});
     // AQB 이동
-    MOV.forEach(m=>{const u=(T*.035+m.o)%1;PATH.getPointAt(u,tmp);m.g.position.set(tmp.x,.12,tmp.z);});
-    {const g=MOV[0].g.position;aqbL.position.set(g.x,2.1,g.z);aqbL.visible=cur<=0||cur===3;}
+    aqbFlow(T);
+    {const m=MOV.find(m=>m.g.visible)||MOV[0],g=m.g.position;aqbL.position.set(g.x,2.1,g.z);aqbL.visible=(cur<=0||cur===3)&&m.g.visible;}
     // 포장 상자가 컨베이어를 따라 감
     FOAM.forEach((f,i)=>{const u=(T*.18+i/4)%1;f.position.set(1.6+u*4,.95,2.2);});
     // 검역 차단 표시

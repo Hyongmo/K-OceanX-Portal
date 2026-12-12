@@ -291,10 +291,11 @@ function buildO5i(){if(OS.built)return;OS.built=true;
   // ── 2. 자체 연산 서버 · AI 분석(위성·항공 영상 분석, 해양쓰레기 탐지·피복도, 해황 시각화)
   bx(9.5,.25,17,'#f7f8fa',-2,-.25,0);bx(9.5,.04,.12,'#9aa3ad',-2,0,8.44);
   /* 작은 서버 한 대(규모는 확인하지 못해 연출) */
-  const LED=[0,1].map(()=>({material:{color:{set(){}}}}));lib('equip.miniServer',{},1.3,S,'h').position.set(-5.9,0,2.4); /* 견본실 equip.miniServer(24U 랙 · 표시등) */
-  const srvL=lab('자체 연산 서버','#26303f','#cfe3ff',.85);srvL.position.set(-5.9,2.2,2.4);
+  const LED=[0,1].map(()=>({material:{color:{set(){}}}}));lib('equip.miniServer',{},2.2,S,'h').position.set(-5.9,0,2.4); /* 견본실 equip.miniServer(24U 랙 · 표시등) */
+  const srvL=lab('자체 연산 서버','#26303f','#cfe3ff',.85);srvL.position.set(-5.9,3.1,2.4);
   const P1=cvTex(420,280),P2=cvTex(420,280);
-  const pan=(T,x,z,ry)=>{const m=mk(new THREE.PlaneGeometry(4.2,2.8),new THREE.MeshBasicMaterial({map:T.t,side:THREE.DoubleSide}),S,x,3.2,z);m.rotation.y=ry;const f=mk(new THREE.PlaneGeometry(4.4,3.0),B('#0f1c3a'),S,x,3.2,z);f.rotation.y=ry;f.position.addScaledVector(new THREE.Vector3(Math.sin(ry),0,Math.cos(ry)),-.02);return m;};
+  /* 분석 화면: 견본실 info.displayStand(받침 다리가 있는 큰 화면)에 장면이 그림을 넣음 — 공중에 뜬 판 대신 */
+  const pan=(T,x,z,ry)=>{const d=lib('info.displayStand',{w:4.2,h:2.8,leg:1.8},4.36);d.position.set(x,0,z);d.rotation.y=ry;d.children[0].userData.screen.material=new THREE.MeshBasicMaterial({map:T.t});return d;};
   pan(P1,-3.6,1.2,.35);pan(P2,0.9,1.2,-.25);
   const z2L=lab('AI 분석 · 영상·해황','#3b3a8f','#ffffff');z2L.position.set(-2,3.2,7.6);
   const G2=grp(M0,10.5,-9);M0=S.children.length;
@@ -338,7 +339,7 @@ function buildO5i(){if(OS.built)return;OS.built=true;
   const G3=grp(M0,1.55,9);M0=S.children.length;
   // ── 4. 교육·AX 컨설팅: 화면(앞 단계 결과) 앞 강사, 노트북 실습 수강생, 옆 기관 컨설팅 탁자
   bx(18.1,.25,17,'#fdf3e3',15.05,-.25,0);bx(18.1,3.4,.25,'#f7f8fa',15.05,0,-8.4);
-  const SCR=cvTex(640,360);bx(7.6,4.35,.12,'#1f2d4d',17.5,.35,-8.22);const scr=mk(new THREE.PlaneGeometry(7.2,4.05),new THREE.MeshBasicMaterial({map:SCR.t}),S,17.5,2.55,-8.14);
+  const SCR=cvTex(640,360);const scrD=lib('info.displayStand',{w:7.2,h:4.05,leg:.5},7.36);scrD.position.set(17.5,0,-8.05);scrD.children[0].userData.screen.material=new THREE.MeshBasicMaterial({map:SCR.t}); /* 견본실 info.displayStand — 벽 앞 강의 화면 */
   /* 교육장 가구는 견본실 낱개 사무 부품(18차)을 사람과 같은 비율(키 1.7m → 1.85칸, 1m = 1.09칸)로 놓음 */
   const KO=1.85/1.7;const LKO=(id,o,x,y,z,ry=0,par=S)=>{const q=OCEAN.part(id,o);q.scale.multiplyScalar(KO);q.position.set(x,y,z);q.rotation.y=ry;par.add(q);LIBP.push(q);return q;};
   const person=(x,z,c,sit,ry,chair=true)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;S.add(g);if(sit&&chair)LKO('office.taskChair',{},0,0,0,Math.PI,g); /* 견본실 업무 의자 */const p=libPerson(sit?{color:c,pose:'sit',seat:.47}:{color:c},1.85,g);p.rotation.y=Math.PI;return{g,h:new THREE.Object3D()};}; /* 견본실 person(팔 있음) — 부품 앞(+Z)을 장면 앞(-Z, 책상·화면 쪽)으로 돌림 */
@@ -527,9 +528,12 @@ function buildO5i(){if(OS.built)return;OS.built=true;
     if(Math.floor(t*4)!==Math.floor((t-dt)*4))drawPanels(t);
     // 자동 안내: 단계마다 카메라가 옮겨 감
     if(auto&&!man){autoT+=dt;const sum=DUR.reduce((a,b)=>a+b,0);let r=autoT%sum,k=0;while(r>=DUR[k]){r-=DUR[k];k++;}const tg=k-1;if(tg!==cur)setStep(tg);}
-    orb+=(ovO-orb)*Math.min(1,dt*6);const z0=cur>=0?1.5:1;zm+=(z0*ovZ-zm)*Math.min(1,dt*2.2);cam.zoom=zm;cam.updateProjectionMatrix();
-    if(cur>=0)FOC.set(ZC[cur][0],0,ZC[cur][1]);else FOC.set(0,1,-.5);camT.lerp(FOC,Math.min(1,dt*2.2));
-    const ang=.2+orb,el=.72;cam.position.set(camT.x+Math.sin(ang)*60*Math.cos(el),camT.y+60*Math.sin(el),camT.z+Math.cos(ang)*60*Math.cos(el));cam.lookAt(camT);
+    orb+=(ovO-orb)*Math.min(1,dt*6);const z0=cur>=0?[1.35,1.45,1.45,1.3][cur]:1;zm+=(z0*ovZ-zm)*Math.min(1,dt*2.2);cam.zoom=zm;cam.updateProjectionMatrix();
+    const ang=.2+orb,el=.72;
+    if(cur>=0){FOC.set(ZC[cur][0],0,ZC[cur][1]); /* 큰 시연 화면이 오른쪽 아래를 덮으므로 보는 곳을 화면 왼쪽 · 조금 위로 */
+      const rx=.3*cam.right/zm,uy=-.06*cam.top/zm/Math.sin(el);FOC.x+=rx*Math.cos(ang)-uy*Math.sin(ang);FOC.z+=-rx*Math.sin(ang)-uy*Math.cos(ang);}
+    else FOC.set(0,1,-.5);camT.lerp(FOC,Math.min(1,dt*2.2));
+    {const k=Math.min(1,1.1/Math.max(zm,1e-3));S.traverse(o=>{if(!o.isSprite||o.userData.noScale)return;o.userData.s0=o.userData.s0||o.scale.clone();o.scale.set(o.userData.s0.x*k,o.userData.s0.y*k,1);});} /* 확대할수록 이름표는 작게 */cam.position.set(camT.x+Math.sin(ang)*60*Math.cos(el),camT.y+60*Math.sin(el),camT.z+Math.cos(ang)*60*Math.cos(el));cam.lookAt(camT);
     ZP.tick();R.render(S,cam);}
   OS.start=()=>{fitDM();OS.on=true;auto=true;autoT=0;man=false;ovO=0;ovZ=1;box.classList.remove('man');setStep(-1);size();t0=performance.now()*SCENE_SPEED;last=t0;drawPanels(0);if(!raf)raf=requestAnimationFrame(frame);};
   addEventListener('resize',()=>{if(OS.on)size();});}
