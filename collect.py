@@ -2371,6 +2371,7 @@ def build(samples):
     shutil.copytree(ROOT / "site/alchera", dist / "alchera", dirs_exist_ok=True)
     shutil.copytree(ROOT / "site/megaplan", dist / "megaplan", dirs_exist_ok=True)
     shutil.copytree(ROOT / "site/saltjoy", dist / "saltjoy", dirs_exist_ok=True)
+    shutil.copytree(ROOT / "site/showtech", dist / "showtech", dirs_exist_ok=True)
     shutil.copytree(ROOT / "site/kmi", dist / "kmi", dirs_exist_ok=True)
     shutil.copytree(ROOT / "site/btp", dist / "btp", dirs_exist_ok=True)
     updated_at = datetime.now(timezone.utc)
