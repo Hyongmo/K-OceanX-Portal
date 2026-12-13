@@ -1825,7 +1825,7 @@ canvas.odemo{border-radius:2.9%/4.7%;-webkit-backdrop-filter:blur(20px) saturate
 </style>
 </head>
 <body class="ko">
-<div id="media" class="sc"><div id="ssc"><canvas class="o3"></canvas><canvas class="span"></canvas><div class="ohd">주식회사 썬컴 · 원양어선 전자모니터링(EM) · 위성 조업감시<small>단계를 누르면 해당 장면 보기 · 끌어서 돌리기 · 휠로 확대</small></div><button type="button" class="oreset">자동 안내</button><button type="button" class="mvb">▶ 회사 소개 영상</button><div class="ohud"></div><div class="ocard"></div><div class="mvid"><video playsinline controls preload="none"></video><div class="mvb2"><span>썬컴 소개 영상 · 썬컴 제공</span><button type="button" class="mvx">닫기</button></div></div></div>
+<div id="media" class="sc"><div id="ssc"><canvas class="o3"></canvas><canvas class="span"></canvas><div class="ohd">주식회사 썬컴 · 원양어선 전자모니터링(EM) · 위성 조업감시</div><button type="button" class="oreset">자동 안내</button><button type="button" class="mvb">▶ 회사 소개 영상</button><div class="ohud"></div><div class="ocard"></div><div class="mvid"><video playsinline controls preload="none"></video><div class="mvb2"><span>썬컴 소개 영상 · 썬컴 제공</span><button type="button" class="mvx">닫기</button></div></div></div>
 <aside id="info" class="glass" aria-live="polite"></aside>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -1937,7 +1937,7 @@ function buildSc(){if(SS.built)return;SS.built=true;
   vw.querySelector('.mvx').onclick=e=>{e.stopPropagation();vd.pause();vw.classList.remove('on');};
   // ── 카메라
   const ZC=[[-8,1.5,1],[-4.2,1.5,2.2],[-2,5,-1],[11,1.5,1],[12,1.5,-4]],ZZ=[1.15,1.12,.8,1.1,1.0];
-  let ovO=0,ovZ=1,orb=0,zm=1,drag=null,moved=0;const camT=new THREE.Vector3(0,2.5,-1),FOC=new THREE.Vector3();
+  let shX=0,ovO=0,ovZ=1,orb=0,zm=1,drag=null,moved=0;const camT=new THREE.Vector3(0,2.5,-1),FOC=new THREE.Vector3();
   cv.addEventListener('pointerdown',e=>{moved=0;drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId);});
   cv.addEventListener('pointerup',()=>{drag=null;});
   cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;drag.x=e.clientX;drag.y=e.clientY;moved+=Math.abs(dx);if(moved>3){man=true;box.classList.add('man');ovO-=dx*.006;}});
@@ -2169,6 +2169,8 @@ function buildSc(){if(SS.built)return;SS.built=true;
     orb+=(ovO-orb)*Math.min(1,dt*6);const z0=cur>=0?ZZ[cur]:.95;zm+=(z0*ovZ-zm)*Math.min(1,dt*3.3);cam.zoom=zm;cam.updateProjectionMatrix();
     if(cur>=0)FOC.set(...ZC[cur]);else FOC.set(0,2.5,-1);camT.lerp(FOC,Math.min(1,dt*3.3));
     const an=.25+orb,el=.62;cam.position.set(camT.x+Math.sin(an)*60*Math.cos(el),camT.y+60*Math.sin(el),camT.z+Math.cos(an)*60*Math.cos(el));cam.lookAt(camT);
+    /* 오른쪽 시연 화면이 덮는 만큼 장면을 왼쪽 빈 곳 가운데로 옮김 */
+    {const W=box.clientWidth,H=box.clientHeight,dw=cur>=0&&DM.style.display!=='none'?DM.getBoundingClientRect().width+14:0;shX+=(dw/2-shX)*Math.min(1,dt*3.3);if(W&&H&&shX>.5)cam.setViewOffset(W,H,shX,0,W,H);else if(cam.view&&cam.view.enabled)cam.clearViewOffset();}
     ZP.tick();R.render(S,cam);}
   SS.start=()=>{fitDM();if(hasV&&location.hash==='#video')setTimeout(()=>mvb.click(),900);SS.on=true;auto=true;autoT=0;man=false;ovO=0;ovZ=1;box.classList.remove('man');vw.classList.remove('on');setStep(-1);size();t0=performance.now()*SCENE_SPEED;last=t0;T=0;drawPanel();drawDemo();if(!raf)raf=requestAnimationFrame(frame);};
   SS.stop=()=>{vd.pause();vw.classList.remove('on');};
