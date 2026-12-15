@@ -66,6 +66,13 @@ function isClosed(entry) {
   return entry.deadline < today || (entry.deadline === today && Boolean(entry.deadline_time) && entry.deadline_time <= nowInSeoul);
 }
 
+// 예정·사전 공고: no deadline yet because dates are set later or per sub-programme
+// (기업마당 신청기간 "추후 공지", "세부사업별 상이"), and announced within the last 3 months.
+// Older ones stay with 상시·예산 소진 시 공고 (user decision 2026-12-15, 2안).
+const UPCOMING_DAYS = 90;
+const isUpcoming = (entry) => !entry.deadline && /추후\s*공지|사업별\s*상이/.test(entry.period_note || "") &&
+  Boolean(entry.published) && -days(entry.published) <= UPCOMING_DAYS;
+
 function searchTerms(query) {
   return query.split(/\s+/).filter(Boolean).map(normalize).map((term) => {
     const group = SYNONYMS.find((words) => words.some((word) => normalize(word) === term));
@@ -238,6 +245,9 @@ function noticeRow(list, entry, tags) {
     addText(due, "strong", closed ? "마감" : left === 0 ? "오늘 마감" : `D-${left}`);
     addText(due, "span", shortDate(entry.deadline) + (entry.deadline_time ? " " + entry.deadline_time : ""));
     if (!closed && entry.opens && entry.opens > today) addText(due, "span", `${shortDate(entry.opens)} 접수 시작`);
+  } else if (isUpcoming(entry)) {
+    addText(due, "strong", entry.period_note);
+    if (entry.published) addText(due, "span", `${shortDate(entry.published)} 공고`);
   } else {
     addText(due, "strong", entry.period_note || "공고문 확인");
     addText(due, "span", "마감일 없음");
@@ -340,7 +350,14 @@ function renderSupport() {
   // ("상시·예산 소진 시") are grouped below them (user decision 2026-11-22).
   shown.sort((a, b) => byDeadline(a[0], b[0]));
   const dated = shown.filter(([entry]) => entry.deadline);
-  const open = shown.filter(([entry]) => !entry.deadline);
+  const upcoming = shown.filter(([entry]) => isUpcoming(entry))
+    .sort((a, b) => (b[0].published || "").localeCompare(a[0].published || ""));
+  const open = shown.filter(([entry]) => !entry.deadline && !isUpcoming(entry));
+  el("upcoming-wrap").hidden = !upcoming.length;
+  el("upcoming-summary").textContent = `예정·사전 공고 ${upcoming.length.toLocaleString("ko-KR")}건`;
+  const upcomingList = el("upcoming-list");
+  upcomingList.replaceChildren();
+  upcoming.forEach(([entry, tags]) => noticeRow(upcomingList, entry, tags));
   const list = el("result-list");
   list.replaceChildren();
   dated.slice(0, limit).forEach(([entry, tags]) => noticeRow(list, entry, tags));

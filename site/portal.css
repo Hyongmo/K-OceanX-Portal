@@ -120,6 +120,8 @@ h1 { margin: 0; font-size: clamp(2rem, 4.4vw, 3.25rem); font-weight: 900; line-h
 .finder-list > li.group-label { display: block; padding: 1.1rem 0 .35rem; border-bottom: 0; font-size: .8rem; font-weight: 700; color: var(--navy); }
 .tag.ok::before { content: "✓ "; color: #2e7d32; }
 .finder-list > li.empty { display: block; padding: 1rem; background: var(--band); color: var(--muted); border: 0; }
+.upcoming-head { margin: 1.2rem 0 .3rem; font-size: 1rem; }
+.upcoming-note { margin: 0 0 .5rem; font-size: .85rem; color: var(--muted); }
 .check-list { margin-top: 1rem; }
 .check-list summary { cursor: pointer; padding: .6rem 0; font-size: .9rem; color: var(--muted); }
 .more { font: inherit; font-size: .95rem; margin: 1rem 0 0; padding: .5rem 1rem; min-height: 44px; color: var(--ink); background: var(--paper); border: 1px solid var(--ink); font-weight: 600; cursor: pointer; }
