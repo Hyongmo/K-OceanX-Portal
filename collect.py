@@ -2380,6 +2380,7 @@ def build(samples):
     shutil.copytree(ROOT / "site/geosr", dist / "geosr", dirs_exist_ok=True)
     shutil.copytree(ROOT / "site/yeosuocean", dist / "yeosuocean", dirs_exist_ok=True)
     shutil.copytree(ROOT / "site/matec", dist / "matec", dirs_exist_ok=True)
+    shutil.copytree(ROOT / "site/landocean", dist / "landocean", dirs_exist_ok=True)
     shutil.copytree(ROOT / "site/kmi", dist / "kmi", dirs_exist_ok=True)
     shutil.copytree(ROOT / "site/btp", dist / "btp", dirs_exist_ok=True)
     updated_at = datetime.now(timezone.utc)
