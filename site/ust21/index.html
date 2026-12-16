@@ -172,6 +172,18 @@ svg.kplk line{stroke:#5fe0f5;stroke-width:2.6;stroke-dasharray:6 4}svg.kplk circ
   .kcb{min-width:0;width:100%;font-size:10px}
   #info{overflow:visible}
 }
+/* 나레이션 스위치 CSS */
+#pnarsw{all:unset;position:fixed;z-index:31;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:.55em;font:800 clamp(13px,.85vw,16px)/1.2 "Noto Sans KR",system-ui,sans-serif;color:#2c3e8f;background:rgba(255,255,255,.96);box-shadow:0 6px 18px rgba(15,28,58,.22);transition:right .45s cubic-bezier(.2,.8,.2,1),bottom .45s cubic-bezier(.2,.8,.2,1)}
+#pnarsw i{flex:0 0 auto;border-radius:999px;background:#c9d1dc;position:relative;transition:background .2s}#pnarsw i::after{content:'';position:absolute;width:.95em;height:.95em;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s,top .2s}
+#pnarsw[aria-checked=true] i{background:#1f8a99}#pnarsw:focus-visible{outline:3px solid #ef7a32;outline-offset:2px}
+@media(min-width:901px){#pnarsw{top:clamp(30px,3.3vw,44px);right:clamp(12px,1.6vw,30px);writing-mode:vertical-rl;letter-spacing:.08em;padding:.9em .6em;border-radius:12px 0 0 12px}   /* 장면 밖 오른쪽 여백(「기업 설명」 손잡이와 같은 줄, 위쪽) — 장면 이름표와 겹치지 않음 */
+  #pnarsw i{width:1.25em;height:2.2em}#pnarsw i::after{left:.15em;top:.15em}#pnarsw[aria-checked=true] i::after{top:1.1em}
+  body.ifold.ishow #pnarsw{right:calc(clamp(12px,1.6vw,30px) + clamp(248px,20.8vw,384px))}}
+@media(max-width:900px){#pnarsw{left:8px;bottom:calc(var(--ifb,120px) + 4px);padding:.55em .9em;border-radius:12px 12px 0 0;font-size:13px}   /* 모바일: 아래 「기업 설명」 손잡이 왼쪽 */
+  #pnarsw i{width:2.2em;height:1.25em}#pnarsw i::after{left:.15em;top:.15em}#pnarsw[aria-checked=true] i::after{left:1.1em}
+  body.ifold.ishow #pnarsw{bottom:calc(var(--ifb,120px) + var(--ifp,34vh))}}
+#pnarsw.inbox{position:absolute;top:clamp(62px,4.4vw,84px);right:14px;left:auto;bottom:auto;writing-mode:horizontal-tb;border-radius:999px;padding:.45em .95em .45em .55em;z-index:7}#pnarsw.inbox i{width:2.2em;height:1.25em}#pnarsw.inbox i::after{left:.15em;top:.15em}#pnarsw.inbox[aria-checked=true] i::after{left:1.1em;top:.15em}   /* 유에스티21: 장면 상자 안 오른쪽 위 */
+/* 나레이션 스위치 CSS 끝 */
 </style>
 <style>/* 오른쪽 설명란 · 층 목록 · 층 설명 · 아래 막대 — 유리 광택(투명도는 .glass 그대로, 위쪽 반사면 · 빗금 빛줄기 · 밝은 가장자리) */
 #info.glass,#nav.glass,#fcard.glass,.bl.glass{background:
@@ -193,7 +205,7 @@ canvas.odemo{border-radius:2.9%/4.7%;-webkit-backdrop-filter:blur(20px) saturate
 #media #ksc canvas.kops{border-radius:4%/5.4%;-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2)}
 #media #esc .ostrip{background:linear-gradient(180deg,rgba(24,40,72,.78),rgba(8,18,38,.86));border-color:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2)}
 </style></head>
-<body>
+<body><button id="pnarsw" class="inbox" type="button" role="switch" aria-checked="false" aria-label="나레이션 켜기·끄기"><i></i><span>나레이션</span></button>
 <div class="wrap">
 <div id="ksc">
   <canvas class="k3" aria-label="관측에서 예측까지 이어지는 해양 데이터 3차원 장면"></canvas>
@@ -1250,5 +1262,32 @@ requestAnimationFrame(frame);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
   var lg=info.querySelector('.logo');if(lg&&!lg.complete)lg.addEventListener('load',fit);})();
 </script>
-</body>
+<script>{const b=document.getElementById('pnarsw'),k=document.querySelector('.khud');if(b&&k&&k.parentElement){k.parentElement.appendChild(b);}} /* 장면 상자 오른쪽 위(재생 · 처음 각도 아래) */
+/* 기업 페이지 나레이션 */
+const NARR=(()=>{const D={"cluster":27.07,"kox":62.06,"f1":21.69,"f2":15.81,"f3":9.96,"f4":12.68,"f5":13.51,"f6":7.66,"f7":8.64,"202-0":13.03,"202-1":12.61,"202-2":7.45,"202-3":7.38,"202-4":10.59,"204-0":8.57,"204-1":13.24,"204-2":12.61,"204-3":16.79,"204-4":10.66,"204-5":10.52,"204-6":11.01,"205-0":10.73,"205-1":9.61,"205-2":11.77,"205-3":9.13,"205-4":9.96,"205-5":13.31,"206-0":15.6,"206-1":7.31,"206-2":10.45,"206-3":13.58,"206-4":11.42,"207-0":18.81,"207-1":13.31,"207-2":12.12,"207-3":10.38,"207-4":14.49,"207-5":12.19,"208-0":9.61,"208-1":11.91,"208-2":7.52,"208-3":6.62,"208-4":11.42,"208-5":8.5,"208-6":9.2,"209-0":10.17,"209-1":13.86,"209-2":11.49,"209-3":11.56,"209-4":10.17,"210-0":8.29,"210-1":9.33,"210-2":11.15,"210-3":15.81,"210-4":6.34,"210-5":8.78,"210-6":8.08,"210-7":11.08,"211-0":8.85,"211-1":13.37,"211-2":11.42,"211-3":9.4,"211-4":10.66,"211-5":10.1,"211-6":10.31,"213-0":10.1,"213-1":12.05,"213-2":10.1,"213-3":7.94,"214-0":7.73,"214-1":13.44,"214-2":7.87,"214-3":10.03,"214-4":10.66,"214-5":5.99,"214-6":11.08,"215-0":12.89,"215-1":11.77,"215-2":10.45,"215-3":11.77,"215-4":10.38,"215-5":12.54,"215-6":15.95,"301-0":10.1,"301-1":11.84,"301-2":11.63,"301-3":12.05,"301-4":12.75,"301-5":9.13,"301-6":17.28,"303-0":11.84,"303-1":11.98,"303-2":15.05,"303-3":14.07,"303-4":9.33,"303-5":10.1,"303-6":12.61,"503-0":13.31,"503-1":14.42,"503-2":12.61,"503-3":12.33,"503-4":12.82,"503-5":12.26,"503-6":13.24,"507-0":11.28,"507-1":11.42,"507-2":13.1,"507-3":11.77,"507-4":11.84,"507-5":13.17,"507-6":13.31,"507-7":11.7,"302-0":11.28,"302-1":5.57,"302-2":12.12,"302-3":11.63,"302-4":4.39,"401-0":11.42,"401-1":11.49,"401-2":7.04,"401-3":9.26,"401-4":15.67,"401-5":12.05,"401-6":13.93,"401-7":7.52,"401-8":8.99,"402-0":10.66,"402-1":7.87,"402-2":6.83,"402-3":7.31,"402-4":12.75,"402-5":10.24,"402-6":7.66,"403-0":15.88,"403-1":7.31,"403-2":12.61,"403-3":5.92,"403-4":13.31,"403-5":6.9,"403-6":8.01,"404-0":13.51,"404-1":10.66,"404-2":14.35,"404-3":8.99,"404-4":7.94,"404-5":9.33,"404-6":8.92,"404-7":10.03,"407-0":15.12,"407-1":13.24,"407-2":18.18,"407-3":10.59,"407-4":11.84,"408-0":8.5,"408-1":10.24,"408-2":7.24,"408-3":9.33,"408-4":9.2,"408-5":11.08,"408-6":10.8,"408-7":12.47,"501-502-0":12.05,"501-502-1":10.24,"501-502-2":11.98,"501-502-3":6.34,"501-502-4":16.16,"501-502-5":9.26,"504-0":8.85,"504-1":10.38,"504-2":10.03,"504-3":8.36,"504-4":10.1,"504-5":8.5,"504-6":8.08,"504-7":7.87,"505-0":11.63,"505-1":8.15,"505-2":9.47,"505-3":10.94,"505-4":9.2,"505-5":4.6,"508-0":14.56,"508-1":14.56,"508-2":12.82,"508-3":10.38,"508-4":7.87,"508-5":15.88,"508-6":7.24,"508-7":10.94,"tp-0":7.11,"tp-1":7.94,"tp-2":12.05,"tp-3":9.13,"tp-4":13.03,"tp-5":7.52,"tp-6":6.83,"kmi-0":17.14,"kmi-1":17.55,"kmi-2":8.29,"kmi-3":11.63,"kmi-4":14.28,"kmi-5":17.28,"kmi-6":11.15,"ax":43.53,"portal":24.61,"end":16.3};const a=new Audio();a.preload='auto';
+  const N={on:false,sc:null,vis:new Set(),pend:null,q:[],cur:null,ex:0,lt:0,ls:-2,D};
+  N.play=id=>{N.q.length=0;if(!N.on||!D[id]){a.pause();N.cur=null;return;}N.cur=id;a.src='../floors/narr/'+id+'.mp3';try{a.currentTime=0;}catch(e){}const p=a.play();if(p&&p.catch)p.catch(()=>{});};
+  N.stop=()=>{N.q.length=0;N.cur=null;a.pause();};
+  N.busy=()=>(!!N.cur&&!a.paused&&!a.ended)||N.q.length>0;   /* 다음 문장이 기다리고 있어도 진행 중 */
+  const next=()=>{N.cur=null;if(N.q.length){const q=N.q.slice(1),p=N.q[0];N.play(p);N.q.push(...q);}};a.addEventListener('ended',next);a.addEventListener('error',next);
+  N.scene=k=>{N.sc=k;N.vis=new Set([-1]);N.ex=0;N.lt=0;N.ls=-2;N.play(k+'-0');};   /* 장면이 열리면 첫 문장 */
+  N.off=()=>{N.stop();N.sc=null;};
+  N.step=i=>{if(!N.sc||N.vis.has(i))return;N.vis.add(i);const id=N.sc+'-'+(i+1);if(N.busy())N.q.push(id);else N.play(id);};   /* 자동 진행: 처음 한 바퀴만, 앞 문장이 끝나면 이어서 */
+  N.manual=i=>{if(!N.sc)return;N.vis.add(i);N.play(N.sc+'-'+(i+1));};   /* 단계 버튼을 직접 누르면 그 단계 */
+  N.len=(i,def,demo)=>{if(!N.on||!N.sc)return Math.max(def,demo||0);const v=D[N.sc+'-'+(i+1)];if(!v)return Math.max(def,demo||0);   /* 나레이션이 꺼져 있어도 장면이 끝날 때까지 기다림(센터장 지적: 부산TP 장면이 끝나기 전에 넘어감) */return Math.max(demo||0,Math.max(v+(i<0?.6:1.0),i<0?3:6)*(typeof SCENE_SPEED!=='undefined'?SCENE_SPEED:1));};   /* 장면이 아직 진행 중이면 그 길이까지 기다림 */
+  N.at=(t,L)=>{if(t<N.lt){N.ex=0;N.ls=-2;}const tot=L.reduce((a,b)=>a+b,0);const idx=x=>{let r=x%tot,k=0;while(k<L.length-1&&r>=L[k]){r-=L[k];k++;}return k-1;};
+    let tt=t-N.ex,s=idx(tt);if(N.sc&&N.ls>-2&&s!==N.ls&&tt<tot&&N.busy()){N.ex+=t-N.lt;s=N.ls;}   /* 처음 한 바퀴: 나레이션이 끝나기 전에는 다음 단계로 넘어가지 않음 */
+    N.lt=t;N.ls=s;N.step(s);return s;};
+  N.hold=()=>false; /* 장면은 나레이션과 상관없이 계속 움직임 */
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#media .ohud button[data-i]');if(b)N.manual(+b.dataset.i);},true);
+  setInterval(()=>{if(N.sc!=='202'){N.up=false;return;}try{const f=document.querySelector('#usc iframe'),d=f?f.contentDocument:document;if(!d||d.readyState!=='complete'||!d.querySelector('.khud button'))return;if(d!==N.ud){N.ud=d;N.up=false;N.upDone=false;}const pb=d.querySelector('.pause');
+    if(pb){if(N.cur==='202-0'&&pb.classList.contains('on')&&!N.up&&!N.upDone){pb.click();N.up=true;N.upDone=true;}else if(N.cur!=='202-0'&&N.up){if(!pb.classList.contains('on'))pb.click();N.up=false;}}   /* 첫 문장 동안은 장면을 멈춰 두었다가 이어서 시작 */
+    const bs=[...d.querySelectorAll('.khud button')];const i=bs.findIndex(x=>x.classList.contains('now'));if(i>=0&&!N.up)N.step(i);}catch(e){}},200);   /* 유에스티21(별도 화면) 단계 따라가기 */
+  const sw=document.getElementById('pnarsw');const sync=()=>{if(sw)sw.setAttribute('aria-checked',String(N.on));};sync();
+  if(sw)sw.onclick=e=>{e.stopPropagation();N.on=!N.on;sync();if(!N.on){N.stop();return;}N.vis=new Set([-1]);N.ex=0;N.lt=0;N.ls=-2;   /* 켜면 지금 보고 있는 단계부터 */
+    const b=document.querySelector('#media .ohud button.now[data-i]');if(b){const i=+b.dataset.i;N.vis.add(i);N.play(N.sc+'-'+(i+1));}else if(N.sc!=='202')N.play(N.sc+'-0');};
+  N.sc='202';N.vis=new Set([-1]); /* 이 페이지의 장면 */
+  return N;})();
+/* 기업 페이지 나레이션 끝 */
+</script></body>
 </html>
