@@ -19602,7 +19602,7 @@ addEventListener('resize',fitCam);
 camera.position.set(...HOME.p);controls.target.set(...HOME.t);camera.zoom=HOME.z;camera.updateProjectionMatrix();
 document.getElementById('load').remove();
 {/* 표지: 누르면 천천히 투명해지며 그때 전경 비행을 시작(건물은 표지 뒤에서 미리 그려 둠) */const cv=document.getElementById('cover');let gone=false;document.body.classList.add('cov');
-  const open=()=>{if(gone)return;gone=true;if(PRES.i<0)PRES.i=0; /* 마우스로 표지를 눌러도 순서는 「전경」부터(센터장 지적: 전경 소개가 두 번 나옴) */cv.classList.add('up');document.body.classList.remove('cov');if(NARR.on)BGM.set(true);INTRO.start();NARR.play('cluster');setTimeout(()=>{cv.remove();document.body.classList.remove('cov');},1800);};
+  const open=()=>{if(gone)return;gone=true;if(PRES.i<0)PRES.i=0; /* 마우스로 표지를 눌러도 순서는 「전경」부터(센터장 지적: 전경 소개가 두 번 나옴) */cv.classList.add('up');document.body.classList.remove('cov');if(NARR.on)BGM.set(true);INTRO.start();setTimeout(()=>{if(INTRO.on&&PRES.i===0&&!NARR.busy())NARR.play('cluster');},2500); /* 전경 나레이션은 표지가 걷힌 뒤 잠시 있다가(센터장 지시) */setTimeout(()=>{cv.remove();document.body.classList.remove('cov');},1800);};
   window.COVOPEN=()=>{if(gone)return false;open();return true;};cv.addEventListener('click',open);cv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});cv.focus();}
 
 {/* 시연용: 프리젠터 오른쪽(Page Down · →) = 다음, 왼쪽(Page Up · ←) = 이전 */
