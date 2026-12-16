@@ -19777,6 +19777,10 @@ window.VFIT=(A,B,a)=>a<1?Math.max(A,Math.pow(A,.6)*Math.pow(B/a,.4)):Math.max(A,
 }</style>
 <script>/* 휴대폰: 한 줄 단계 표지에서 지금 단계가 늘 보이도록 옆으로 맞춤 */
 setInterval(()=>{if(innerWidth>900)return;document.querySelectorAll('#media .ohud,#media .khud').forEach(h=>{if(!h.offsetParent)return;const b=h.querySelector('.now');if(!b||b===h.__nb)return;h.__nb=b;const hr=h.getBoundingClientRect(),br=b.getBoundingClientRect();h.scrollTo({left:Math.max(0,h.scrollLeft+br.left-hr.left-(hr.width-br.width)/2),behavior:'smooth'});});},400);</script>
+<style>/* 표지: 언어·시연·소리 스위치를 반투명하게(센터장 지시) — 마우스를 올리거나 누를 때는 또렷하게 */
+body.cov #narfl{opacity:.5;background:rgba(255,255,255,.55);box-shadow:none;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:opacity .25s}
+body.cov #narfl:hover,body.cov #narfl:focus-within{opacity:1}
+</style>
 
 </body>
 </html>
