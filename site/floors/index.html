@@ -19651,12 +19651,12 @@ document.getElementById('load').remove();
  MS.forEach(ms=>ms.onclick=e=>{e.stopPropagation();PRES.on=!PRES.on;msync();if(LBL.all!==PRES.on)document.getElementById('lblsw').click();if(NARR.on!==PRES.on){const n=document.getElementById(document.body.classList.contains('cov')||document.body.classList.contains('intro')?'narsw2':'narsw');if(n)n.click();}});msync();}
 {/* 1층 나레이션: 「연구개발 1실」·「해양항만 AX 실증센터」를 말할 때 그 공간을 당겨 보여 주고, 나레이션이 끝나면 1층 전체로(센터장 지시) */
  const T=window.__LANG==='en'?[6.0,13.5]:[6.8,14.5],ZR={RD1:1.9,AX:2.3};let st=0,endAt=0;
- const zoom=no=>{const r=ROOMS.find(q=>q.no===no);if(!r)return;const[x,z]=W(r.cx,r.cy),y=E[1];flyTo([x+40,y+112,z+40],[x,y+1,z],1.3,ZR[no]);setSpot(new THREE.Vector3(x,y+1.2,z),SPOT_R[no]||5);};
+ const zoom=no=>{const r=ROOMS.find(q=>q.no===no);if(!r)return;const[x,z]=W(r.cx,r.cy),y=E[1];flyTo([x+40,y+112,z+40],[x,y+1,z],1.3,ZR[no]);};   /* 흰 막(스포트)은 쓰지 않음(센터장 지시) */
  setInterval(()=>{const inf=info.classList.contains('open');
    if(NARR.cur==='f1'&&cur===1&&!inf){const t=NARR.t();endAt=0;
      if(t<T[0]-.3){st=1;return;}   /* 처음부터 듣는 중일 때만 */
      if(st===1&&t>=T[0]){st=2;zoom('RD1');}else if(st===2&&t>=T[1]){st=3;zoom('AX');}return;}
-   if(st>=2&&cur===1&&!inf&&!NARR.cur){if(!endAt)endAt=performance.now();if(performance.now()-endAt>1200){st=0;endAt=0;setSpot(null);const v=floorView(1);flyTo(v.p,v.t,1.15,v.z);}return;}
+   if(st>=2&&cur===1&&!inf&&!NARR.cur){if(!endAt)endAt=performance.now();if(performance.now()-endAt>1200){st=0;endAt=0;const v=floorView(1);flyTo(v.p,v.t,1.15,v.z);}return;}
    st=0;endAt=0;},150);}
 tick();
 {/* 언어를 바꿀 때: 보던 화면(층 · 연 곳 · 시연용/탐색용 · 나레이션 · 라벨)을 적어 두었다가, 다시 불러온 뒤 표지·전경을 건너뛰고 그 화면으로 */
