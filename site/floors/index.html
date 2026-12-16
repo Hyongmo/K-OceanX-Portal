@@ -6391,6 +6391,7 @@ export { Node, Parser, Position, SourceLocation, TokContext, Token, TokenType, d
    else{try{if(sessionStorage.getItem('kox-lang')==='en')L='en'}catch(e){}}}catch(e){}
  window.__LANG=L;
  window.__setLang=l=>{try{sessionStorage.setItem('kox-lang',l)}catch(e){}
+   try{const v=window.__KOXVIEW&&window.__KOXVIEW();if(v)sessionStorage.setItem('kox-view',JSON.stringify(v));}catch(e){}   /* 보던 화면을 적어 둠 → 다시 불러온 뒤 그 화면으로 */
    try{const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.set('lang',l);location.replace(u.href);return;}}catch(e){}
    location.reload();};
  if(L!=='en'){window.__I18N_SW=()=>{};return;}
@@ -19119,7 +19120,7 @@ function openOrg(km){const no=km?'7F':'BTP';
   const later=()=>{if(tk!==MTK||!info.classList.contains('open'))return;const ST=km?KMS:TPS;buildOrg(ST,km?'kmsc':'tpsc',km?ORG_KMI:ORG_TP);
     media.classList.add('open',km?'km':'tp');document.body.classList.add('ko');NARR.scene(km?'kmi':'tp');requestAnimationFrame(()=>ST.start());};
   if(d)PEOPLE.greet(d,km?'KMI':'부산TP',go,later);else{go();setTimeout(later,700);}}
-function openRoom(no){if(!PRES.busy&&PRES.seq){const j=PRES.seq.indexOf(no);if(j>=0)PRES.i=j;} /* 마우스로 연 곳부터 이어서 넘김 */
+function openRoom(no){window.__KOXR=no;if(!PRES.busy&&PRES.seq){const j=PRES.seq.indexOf(no);if(j>=0)PRES.i=j;} /* 마우스로 연 곳부터 이어서 넘김 */
   if(no==='LED'){focusRoom('LED');show(`<span class="rm">1층</span><h2>LED 화면</h2><div class="fld">KMI 해양수산 기업성장 정보포털</div>
     <p class="intro">해양·수산·해운·항만·조선 기업이 신청할 수 있는 지원사업, R&amp;D, 행사를 한곳에 모은 정보포털</p>
     <ul><li><b>지원사업 찾기</b><span>업종 · 기술 · 소재지 · 업력별 신청 가능 공고</span></li><li><b>행사 일정</b><span>해양수산 · 해운 · 항만 · AI · 데이터 행사</span></li><li><b>지원기관 안내</b><span>시·도별 공고 게시 기관</span></li></ul>`);openLed();NARR.play('portal');return;}
@@ -19146,11 +19147,11 @@ function openRoom(no){if(!PRES.busy&&PRES.seq){const j=PRES.seq.indexOf(no);if(j
   const tk=++MTK;PRES.wait=MSC[c.room.split('·')[0]]?performance.now():0; /* 시연용: 가운데 장면이 뜨기 전에는 프리젠터를 기다리게 */const go=()=>{show(coHTML(c,st));if(st)info.querySelector('.back').onclick=()=>openStartups();};
   const later=()=>{if(tk===MTK&&info.classList.contains('open'))showMedia(c);}; /* 가운데 소개 장면 */
   if(d)PEOPLE.greet(d,c.short,go,later);else{go();setTimeout(later,1200);} /* 인사와 함께 오른쪽 설명, 그 뒤 가운데 소개(연출) */}
-function openStartups(){focusRoom('ST');const list=COMPANIES.filter(c=>c.type==='스타트업').sort((a,b)=>a.room.localeCompare(b.room));
+function openStartups(){window.__KOXR='ST';focusRoom('ST');const list=COMPANIES.filter(c=>c.type==='스타트업').sort((a,b)=>a.room.localeCompare(b.room));
   show(`<span class="rm st">2층</span><h2>스타트업 구역</h2><div class="fld">스타트업 11개사 입주</div>
    <div class="list">${list.map(c=>`<button type="button" data-no="${c.room}"><b>${c.room}</b>${esc(c.short)}<span>${esc(c.field.split(',')[0])}</span></button>`).join('')}</div>
    <div class="note">216호: 부산연합기술지주(BUH) · 2층 스타트업 액셀러레이팅<br>빈 호실: 212</div>`);
-  info.querySelectorAll('.list button').forEach(b=>b.onclick=()=>{const c=CO[b.dataset.no];show(coHTML(c,true));showMedia(c);info.querySelector('.back').onclick=()=>{hideMedia();openStartups();};});}
+  info.querySelectorAll('.list button').forEach(b=>b.onclick=()=>{window.__KOXR=b.dataset.no;const c=CO[b.dataset.no];show(coHTML(c,true));showMedia(c);info.querySelector('.back').onclick=()=>{hideMedia();openStartups();};});}
 
 /* ───────── 실증센터 흐름 그림 — 미래상 「해양데이터스페이스 → 해양·항만 AX 실증센터」와 같은 구성 ───────── */
 const HOLO={on:false,g:null,t0:0};
@@ -19649,6 +19650,22 @@ document.getElementById('load').remove();
  const msync=()=>MS.forEach(ms=>{ms.setAttribute('aria-checked',String(PRES.on));ms.querySelector('.lf').textContent=PRES.on?'시연용':'탐색용';ms.querySelector('.ls').textContent=PRES.on?'시연':'탐색';});
  MS.forEach(ms=>ms.onclick=e=>{e.stopPropagation();PRES.on=!PRES.on;msync();if(LBL.all!==PRES.on)document.getElementById('lblsw').click();if(NARR.on!==PRES.on){const n=document.getElementById(document.body.classList.contains('cov')||document.body.classList.contains('intro')?'narsw2':'narsw');if(n)n.click();}});msync();}
 tick();
+{/* 언어를 바꿀 때: 보던 화면(층 · 연 곳 · 시연용/탐색용 · 나레이션 · 라벨)을 적어 두었다가, 다시 불러온 뒤 표지·전경을 건너뛰고 그 화면으로 */
+ window.__KOXVIEW=()=>{if(document.getElementById('cover')&&document.body.classList.contains('cov'))return null;   /* 표지: 그대로 표지 */
+   const v={p:PRES.on,n:NARR.on,l:LBL.all,i:PRES.i};if(INTRO.on){v.intro=1;return v;}
+   v.f=cur;if(document.getElementById('info').classList.contains('open')&&window.__KOXR)v.r=window.__KOXR;return v;};
+ let v=null;try{v=JSON.parse(sessionStorage.getItem('kox-view')||'null');sessionStorage.removeItem('kox-view');}catch(e){}
+ if(v&&window.COVOPEN)setTimeout(()=>{const ck=id=>{const e=document.getElementById(id);if(e)e.click();};
+   if(PRES.on!==!!v.p)ck('modesw2');if(NARR.on!==!!v.n)ck('narsw2');
+   if(v.intro){COVOPEN();}   /* 전경을 보던 중: 전경 처음부터 */
+   else{const cv=document.getElementById('cover');if(cv)cv.style.display='none';COVOPEN();const sk=document.querySelector('#intro .iskip');if(sk)sk.click();
+     if(LBL.all!==!!v.l)ck('lblsw');
+     if(v.r)openRoom(v.r);else{setFloor(v.f||0);if(v.f)NARR.play('f'+v.f);}
+     if(typeof v.i==='number')PRES.i=v.i;}
+   /* 브라우저가 소리를 막았으면: 다음에 누르는 순간 나레이션·음악을 다시 */
+   const kick=()=>{removeEventListener('pointerdown',kick,true);removeEventListener('keydown',kick,true);if(!NARR.on)return;BGM.set(true);if(NARR.cur&&!NARR.busy())NARR.play(NARR.cur);};
+   addEventListener('pointerdown',kick,true);addEventListener('keydown',kick,true);},0);}
+
 </script>
 <script type="module">/* 영문판: 글로 받아 둔 스크립트의 한국어 글을 영어로 바꿔 실행 */
 if(window.__LANG==='en'){
