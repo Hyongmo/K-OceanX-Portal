@@ -19773,6 +19773,7 @@ window.VFIT=(A,B,a)=>a<1?Math.max(A,Math.pow(A,.6)*Math.pow(B/a,.4)):Math.max(A,
  #media .ohud::-webkit-scrollbar,#media .khud::-webkit-scrollbar{display:none}
  #media .ohud>*,#media .khud>*,#media .ohud .grp>*{flex:0 0 auto!important;white-space:nowrap!important}
  #media .ohud .grp{display:flex!important;flex-wrap:nowrap!important;align-items:center}
+ .head{transition:opacity .3s}body.ko .head{opacity:0;pointer-events:none}   /* 기업 장면이 열리면 위 K-OceanX 제목을 숨김(장면 제목과 겹침) */
 }</style>
 <script>/* 휴대폰: 한 줄 단계 표지에서 지금 단계가 늘 보이도록 옆으로 맞춤 */
 setInterval(()=>{if(innerWidth>900)return;document.querySelectorAll('#media .ohud,#media .khud').forEach(h=>{if(!h.offsetParent)return;const b=h.querySelector('.now');if(!b||b===h.__nb)return;h.__nb=b;const hr=h.getBoundingClientRect(),br=b.getBoundingClientRect();h.scrollTo({left:Math.max(0,h.scrollLeft+br.left-hr.left-(hr.width-br.width)/2),behavior:'smooth'});});},400);</script>
