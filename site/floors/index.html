@@ -19811,6 +19811,19 @@ body.cov #narfl:hover,body.cov #narfl:focus-within{opacity:1}
 }</style>
 <script>/* 휴대폰: 아래 막대 높이(줄 수에 따라 달라짐)에 맞춰 층 단추 · 소개 창 자리를 올림 */
 (()=>{const bl=document.querySelector('.bl');if(!bl)return;const set=()=>document.documentElement.style.setProperty('--blh',Math.round(bl.getBoundingClientRect().height)+'px');set();if(window.ResizeObserver)new ResizeObserver(set).observe(bl);addEventListener('resize',set);})();</script>
+<style>/* 기업 장면: 「기업 설명」 손잡이 옆 닫기 단추 — 설명을 꺼내지 않아도 장면을 바로 닫음(센터장 지시) */
+#ifx{all:unset;position:fixed;z-index:31;display:none;cursor:pointer;box-sizing:border-box;font:800 clamp(13px,.85vw,16px)/1.2 "Noto Sans KR",system-ui,sans-serif;color:#2c3e8f;background:#fff;box-shadow:0 6px 18px rgba(15,28,58,.3);white-space:nowrap}
+#ifx:hover{background:#ef7a32;color:#fff}#ifx:focus-visible{outline:3px solid #ef7a32;outline-offset:2px}
+body.ifold #ifx{display:block}
+#ifx.v{writing-mode:vertical-rl;letter-spacing:.08em;padding:.9em .6em;border-radius:12px 0 0 12px}
+#ifx.h{padding:.6em 1.1em;border-radius:12px 12px 0 0}
+</style>
+<script>(()=>{const h=document.getElementById('ifh');if(!h)return;const x=document.createElement('button');x.id='ifx';x.type='button';x.innerHTML='<span>닫기</span> ✕';x.setAttribute('aria-label','닫기');document.body.appendChild(x);
+ x.addEventListener('click',e=>{e.stopPropagation();document.body.classList.remove('ishow');const c=document.querySelector('#info .x');if(c)c.click();});
+ const place=()=>{if(!document.body.classList.contains('ifold'))return;const r=h.getBoundingClientRect();if(!r.width)return;
+   if(r.height>r.width){x.className='v';x.style.left='';x.style.right=(innerWidth-r.right)+'px';x.style.top=(r.bottom+8)+'px';x.style.bottom='';}   /* 컴퓨터: 손잡이 아래 */
+   else{x.className='h';x.style.right='';x.style.left=(r.right+8)+'px';x.style.top='';x.style.bottom=(innerHeight-r.bottom)+'px';}};   /* 휴대폰: 손잡이 오른쪽 */
+ setInterval(place,120);addEventListener('resize',place);})();</script>
 
 </body>
 </html>
