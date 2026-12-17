@@ -8349,7 +8349,9 @@ const NARR=(()=>{const D={"cluster":27.07,"kox":62.06,"f1":21.76,"f2":15.81,"f3"
   N.play=id=>{N.q.length=0;if(!N.on||!D[id]){a.pause();N.cur=null;return;}N.cur=id;a.src='../floors/narr/'+id+'.mp3';try{a.currentTime=0;}catch(e){}const p=a.play();if(p&&p.catch)p.catch(()=>{});};
   N.stop=()=>{N.q.length=0;N.cur=null;a.pause();};
   N.busy=()=>(!!N.cur&&!a.paused&&!a.ended)||N.q.length>0;   /* 다음 문장이 기다리고 있어도 진행 중 */
-  const next=()=>{N.cur=null;if(N.q.length){const q=N.q.slice(1),p=N.q[0];N.play(p);N.q.push(...q);}};a.addEventListener('ended',next);a.addEventListener('error',next);
+  const next=()=>{N.done=N.cur;N.cur=null;if(N.q.length){const q=N.q.slice(1),p=N.q[0];N.play(p);N.q.push(...q);}};a.addEventListener('ended',next);a.addEventListener('error',next);
+  a.addEventListener('ended',()=>{const id=N.done;if(!N.on||!N.sc||N.sc==='202'||!id||id.indexOf(N.sc+'-')!==0)return;const k=+id.slice(N.sc.length+1);if(!(k>=0))return;   /* 단계를 직접 고른 뒤(또는 장면을 돌린 뒤)에도 음성이 켜져 있으면: 그 단계 음성이 끝나면 다음 단계로 이어서(센터장 지적: 누른 장면만 해설하고 멈춤) */
+    setTimeout(()=>{if(!N.on||N.busy()||N.done!==id)return;const box=[...document.querySelectorAll('#media .man')].find(b=>b.getClientRects().length);if(!box)return;const c=box.querySelector('.ohud button[data-i="'+k+'"],.khud [data-i="'+k+'"]');if(c&&c.getClientRects().length)c.click();},1200);});
   N.scene=k=>{N.sc=k;N.vis=new Set([-1]);N.ex=0;N.lt=0;N.ls=-2;N.play(k+'-0');};   /* 장면이 열리면 첫 문장 */
   N.off=()=>{N.stop();N.sc=null;};
   N.step=i=>{if(!N.sc||N.vis.has(i))return;N.vis.add(i);const id=N.sc+'-'+(i+1);if(N.busy())N.q.push(id);else N.play(id);};   /* 자동 진행: 처음 한 바퀴만, 앞 문장이 끝나면 이어서 */
